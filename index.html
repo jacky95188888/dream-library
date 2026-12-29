@@ -76,6 +76,7 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 .rec-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
 .archive-note{display:flex;align-items:flex-start;gap:11px;margin:14px 0;padding:12px 14px;border:1px solid rgba(190,160,255,.3);border-radius:16px;background:rgba(124,58,237,.12);color:#eadfff;line-height:1.55;font-size:.8rem}
 .archive-note[hidden]{display:none}
+#archiveReceipt{margin:14px 16px}
 .archive-note .archive-icon{font-size:1.2rem;line-height:1.4;color:#d6b9ff;flex:none}
 .archive-note strong{display:block;font-size:.88rem;color:#f0e5ff}
 .archive-note small{display:block;font-size:.75rem;color:#d2c5e6;margin-top:3px}
@@ -1257,7 +1258,6 @@ window.handleSubmit=async function(){
     document.querySelectorAll('.mtag').forEach(function(x){x.classList.remove('on');});
     btn.textContent='解析這個夢 ✦';btn.disabled=false;
     renderResult(d);goTab('res');
-    toast('Luna 已將夢境收藏於這台裝置 ✦');
   }
   if(pendingDream&&pendingDream.key===pendingKey){await done(pendingDream.dream);return;}
   var code=getApiKey();
