@@ -211,6 +211,19 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 .api-inp:focus{border-color:var(--glow2)}
 #toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--glow2);border-radius:20px;padding:9px 22px;font-size:.8rem;color:var(--glow2);backdrop-filter:blur(16px);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .35s;z-index:500;box-shadow:0 0 18px rgba(124,58,237,0.35)}
 #toast.show{opacity:1}
+/* Tianheng partner route: distinct secondary destination; preserve primary dream CTA. */
+.tianheng-link{display:flex;align-items:center;gap:11px;min-height:56px;box-sizing:border-box;margin:11px 14px 4px;padding:10px 13px;border:1px solid rgba(227,189,104,.28);border-radius:17px;background:linear-gradient(110deg,rgba(227,189,104,.09),rgba(84,47,145,.13));text-decoration:none;color:#f4e6bc}
+.tianheng-link:focus-visible{outline:2px solid #e3bd68;outline-offset:3px}
+.tianheng-seal{flex:none;width:34px;height:34px;border:1px solid rgba(227,189,104,.42);border-radius:50%;display:grid;place-items:center;font-size:1rem;font-weight:700;color:#e3bd68;background:rgba(227,189,104,.1)}
+.tianheng-link-copy{flex:1;min-width:0}
+.tianheng-link-copy strong{display:block;font-size:.88rem;line-height:1.35;letter-spacing:.05em;color:#f5e8bf}
+.tianheng-link-copy small{display:block;font-size:.69rem;line-height:1.5;margin-top:3px;color:#d8c9e4}
+.tianheng-link-arrow{flex:none;color:#e3bd68;font-size:1.2rem}
+.tianheng-link:active{opacity:.85}
+.tianheng-link.line-link{border-color:rgba(132,219,174,.28);background:linear-gradient(110deg,rgba(72,166,132,.10),rgba(84,47,145,.13));margin-top:6px}
+.line-link .tianheng-seal{border-color:rgba(132,219,174,.38);background:rgba(72,166,132,.13);color:#a5e5c8;font-size:.67rem;letter-spacing:.02em}
+.line-link .tianheng-link-copy strong{color:#bcebd4}
+.line-link .tianheng-link-arrow{color:#a5e5c8}
 </style>
 <link rel="stylesheet" href="dream-luxury-v3.css?v=20260925-0742">
 <link rel="stylesheet" href="dream-reference-v1.css?v=20260927-6">
@@ -291,6 +304,18 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 </div>
   <!-- 首頁主入口：記錄夢境 -->
    <div class="dream-primary" onclick="goTab('rec')"><div class="dream-primary-icon">夢</div><div class="dream-primary-copy"><strong>把昨夜的夢，放進圖書館</strong><small>Luna 將為你閱讀潛意識留下的訊息</small></div><div class="dream-primary-arrow">›</div></div>
+
+  <a class="tianheng-link" href="https://jacky95188888.github.io/-/" referrerpolicy="no-referrer" aria-label="探索天衡・九維命理">
+    <span class="tianheng-seal" aria-hidden="true">衡</span>
+    <span class="tianheng-link-copy"><strong>天衡・九維命理</strong><small>繼續探索東方命理與自我認識</small></span>
+    <span class="tianheng-link-arrow" aria-hidden="true">›</span>
+  </a>
+
+  <a class="tianheng-link line-link" href="https://line.me/R/ti/p/@788ldzke" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="三寶爸官方 LINE">
+    <span class="tianheng-seal" aria-hidden="true">LINE</span>
+    <span class="tianheng-link-copy"><strong>三寶爸官方 LINE</strong><small>認識三寶爸・官方聯絡入口</small></span>
+    <span class="tianheng-link-arrow" aria-hidden="true">›</span>
+  </a>
 
   <!-- 對話區（Luna 下方） -->
     
