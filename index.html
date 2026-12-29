@@ -74,6 +74,14 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 .sc{flex:1;min-width:60px;padding:7px 6px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.03);font-size:.7rem;color:var(--muted);cursor:pointer;text-align:center;font-family:'Noto Serif TC',serif}
 .sc.on{border-color:var(--gold);color:var(--gold);background:rgba(212,168,67,0.15)}
 .rec-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.archive-note{display:flex;align-items:flex-start;gap:11px;margin:14px 0;padding:12px 14px;border:1px solid rgba(190,160,255,.3);border-radius:16px;background:rgba(124,58,237,.12);color:#eadfff;line-height:1.55;font-size:.8rem}
+.archive-note[hidden]{display:none}
+#archiveReceipt{margin:14px 16px}
+.archive-note .archive-icon{font-size:1.2rem;line-height:1.4;color:#d6b9ff;flex:none}
+.archive-note strong{display:block;font-size:.88rem;color:#f0e5ff}
+.archive-note small{display:block;font-size:.75rem;color:#d2c5e6;margin-top:3px}
+.archive-note.is-warning{border-color:rgba(240,167,109,.45);background:rgba(131,78,38,.16)}
+.archive-note.is-warning .archive-icon{color:#f5ba8d}
 .char-c{font-size:.7rem;color:var(--muted)}
 .save-btn{background:linear-gradient(135deg,#7c3aed,#a855f7);border:none;color:#fff;padding:11px 24px;border-radius:22px;font-size:.82rem;font-family:'Noto Serif TC',serif;cursor:pointer;box-shadow:0 4px 18px rgba(124,58,237,0.5)}
 .save-btn:active{transform:scale(.95)}.save-btn:disabled{background:rgba(100,80,150,0.3);box-shadow:none}
@@ -343,11 +351,13 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
       <div class="sc on" data-s="電影感">🎬 電影感</div><div class="sc" data-s="動漫">✏️ 動漫</div>
       <div class="sc" data-s="現實">🏙 現實</div><div class="sc" data-s="奇幻">🧙 奇幻</div>
     </div>
+    <div id="archiveWarning" class="archive-note is-warning" role="status" aria-live="polite" hidden><span class="archive-icon" aria-hidden="true">✧</span><div><strong>夢境尚未收藏</strong><small>內容仍在這裡。請確認裝置可儲存資料，再按一次重試。</small></div></div>
     <div class="rec-foot"><div class="char-c" id="char-c">0 字</div><button class="save-btn" id="subBtn" onclick="handleSubmit()">解析這個夢 ✦</button></div>
   </div>
 </div>
 <div id="v-res" class="view">
   <button class="back-btn" onclick="goTab('rec')">← 返回記錄</button>
+  <div id="archiveReceipt" class="archive-note" role="status" hidden><span class="archive-icon" aria-hidden="true">✦</span><div><strong>Luna 已替你收藏這個夢</strong><small>已儲存於這台裝置，可在圖書館重新閱讀。</small></div></div>
   <div id="resContent"></div>
   <div class="action-row"><button class="btn-ghost" onclick="goTab('rec')">再記錄一個 ✦</button><button class="btn-ghost" onclick="goTab('lib')">看圖書館 ◈</button></div>
 </div>
@@ -479,15 +489,45 @@ window.setEmo=setEmo;window.openEmo=openEmo;window.closeEmo=closeEmo;
 (function(){const d=new Date();const day=['日','一','二','三','四','五','六'][d.getDay()];const el=document.getElementById('rec-date');if(el)el.textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+day;})();
 const AV=['home','rec','res','lib','det','pa','col','rank','aff','chat','ambient'];
 const TM={home:'tb-home',lib:'tb-lib',aff:'tb-aff',chat:'tb-chat'};
-function goTab(v){AV.forEach(id=>document.getElementById('v-'+id)?.classList.remove('on'));document.getElementById('v-'+v)?.classList.add('on');Object.entries(TM).forEach(([k,id])=>document.getElementById(id)?.classList.toggle('on',k===v));if(v==='home')renderRecent();if(v==='lib')renderLib(null);if(v==='pa')renderPA();if(v==='col')renderCol();if(v==='rank')renderRank();if(v==='aff')renderDeclTabs();if(v==='chat')initChat();if(v==='ambient'){}window.scrollTo(0,0);}
+function goTab(v){if(['home','lib','pa','col','rank'].includes(v))load();AV.forEach(id=>document.getElementById('v-'+id)?.classList.remove('on'));document.getElementById('v-'+v)?.classList.add('on');Object.entries(TM).forEach(([k,id])=>document.getElementById(id)?.classList.toggle('on',k===v));if(v==='home')renderRecent();if(v==='lib')renderLib(null);if(v==='pa')renderPA();if(v==='col')renderCol();if(v==='rank')renderRank();if(v==='aff')renderDeclTabs();if(v==='chat')initChat();if(v==='ambient'){}window.scrollTo(0,0);}
 window.goTab=goTab;
 function findLuna(){goTab('home');setTimeout(function(){var i=document.getElementById('luna-input');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'});}},200);}window.findLuna=findLuna;
 
 function quickEmo(emo){selEmo=emo;goTab('rec');setTimeout(()=>document.querySelectorAll('.mtag').forEach(x=>x.classList.toggle('on',x.dataset.e===emo)),100);}
 window.quickEmo=quickEmo;
 const SK='dlv2';let dreams=[],selEmo='',selStyle='電影感';
-function load(){try{dreams=JSON.parse(localStorage.getItem(SK)||'[]');}catch{dreams=[];}}
-function save(){try{localStorage.setItem(SK,JSON.stringify(dreams));}catch{}}
+function readDreamArchive(){
+  const records=JSON.parse(localStorage.getItem(SK)||'[]');
+  if(!Array.isArray(records)||records.some(d=>!d||typeof d.id!=='string'||!Array.isArray(d.tags)))throw new Error('Invalid dream archive');
+  return records;
+}
+function load(){try{dreams=readDreamArchive();return true;}catch{return false;}}
+async function mutateDreamArchive(change){
+  // Read the latest archive and commit only after storage succeeds.
+  const commit=()=>{
+    const next=change(readDreamArchive());
+    localStorage.setItem(SK,JSON.stringify(next));
+    dreams=next;
+  };
+  if(navigator.locks&&typeof navigator.locks.request==='function'){
+    await navigator.locks.request('dream-library-dlv2',commit);
+  }else{
+    // Older browsers retain the synchronous read-current fallback.
+    commit();
+  }
+}
+function addDream(d){return mutateDreamArchive(list=>list.some(item=>item.id===d.id)?list:[d,...list]);}
+function newDreamId(){return typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);}
+async function archiveDream(d,btn){
+  try{await addDream(d);document.getElementById('archiveWarning').hidden=true;document.getElementById('archiveReceipt').hidden=false;return true;}
+  catch{
+    btn.textContent='重試收藏 ✦';btn.disabled=false;
+    document.getElementById('archiveWarning').hidden=false;
+    document.getElementById('archiveReceipt').hidden=true;
+    toast('夢境尚未收藏，內容已保留，請稍後重試 ✦');
+    return false;
+  }
+}
 document.getElementById('dreamIn').addEventListener('input',function(){document.getElementById('char-c').textContent=this.value.length+' 字';});
 document.getElementById('emoRow').addEventListener('click',e=>{const c=e.target.closest('.mtag');if(!c)return;c.classList.toggle('on');selEmo=c.dataset.e;});
 document.getElementById('styleRow').addEventListener('click',e=>{const c=e.target.closest('.sc');if(!c)return;document.querySelectorAll('.sc').forEach(x=>x.classList.remove('on'));c.classList.add('on');selStyle=c.dataset.s;});
@@ -499,7 +539,7 @@ function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function eCol(e){return EC[e]||'#9370db';}
 function dTh(text){let best=null,bc=0;for(const[th,d]of Object.entries(DT)){const c=d.kw.filter(k=>text.includes(k)).length;if(c>bc){bc=c;best=th;}}return best;}
 function bStory(td,style,input){const ss=td?.stories?.[style]||td?.stories?.['電影感']||[];const base=ss.length?pick(ss):'';const mp={電影感:'【電影感】\n',動漫:'【動漫風格】\n',現實:'【現實視角】\n',奇幻:'【奇幻世界】\n'}[style]||'';return mp+base+(base?'\n\n':'')+'「'+input.slice(0,30)+(input.length>30?'……':'')+'」';}
-function analyse(text,emo,style){const theme=dTh(text);let td,analysis,poem,title,tags,color;if(theme){td=DT[theme];analysis=td.analysis+(EX[emo]||'');poem=td.poem;title=pick(td.titles);tags=td.tags.slice();color=td.color;}else{const g=pick(GEN);td={stories:g.stories};analysis=g.a+(EX[emo]||'');poem=g.p;title=pick(['無名之夢','夜的碎片','說不清的夢','意識的邊緣','模糊的影像']);tags=['潛意識','感受','探索','夢境'];color='#9370db';}return{id:Date.now().toString(),input:text,title,analysis,poem,tags,color,emotion:emo||'迷茫',style,story:bStory(td,style,text),createdAt:new Date().toISOString(),weirdScore:Math.floor(Math.random()*40)+60};}
+function analyse(text,emo,style){const theme=dTh(text);let td,analysis,poem,title,tags,color;if(theme){td=DT[theme];analysis=td.analysis+(EX[emo]||'');poem=td.poem;title=pick(td.titles);tags=td.tags.slice();color=td.color;}else{const g=pick(GEN);td={stories:g.stories};analysis=g.a+(EX[emo]||'');poem=g.p;title=pick(['無名之夢','夜的碎片','說不清的夢','意識的邊緣','模糊的影像']);tags=['潛意識','感受','探索','夢境'];color='#9370db';}return{id:newDreamId(),input:text,title,analysis,poem,tags,color,emotion:emo||'迷茫',style,story:bStory(td,style,text),createdAt:new Date().toISOString(),weirdScore:Math.floor(Math.random()*40)+60};}
 function fmtDate(iso){const d=new Date(iso);return d.getFullYear()+'.'+(d.getMonth()+1).toString().padStart(2,'0')+'.'+d.getDate().toString().padStart(2,'0');}
 function handleSubmit(){
   const input=document.getElementById('dreamIn').value.trim();
@@ -515,7 +555,7 @@ function handleSubmit(){
       headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
               body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:prompt}]})
 
-    }).then(r=>r.json()).then(data=>{
+    }).then(r=>r.json()).then(async data=>{
       let ai={};
       try{
                 if(data.error){throw new Error(data.error.message||'API error');}
@@ -532,16 +572,16 @@ function handleSubmit(){
         tags:ai.tags||local.tags,
         isAI:true
       });
-      dreams.unshift(d);save();
+      if(!await archiveDream(d,btn))return;
       document.getElementById('dreamIn').value='';
       document.getElementById('char-c').textContent='0 字';
       selEmo='';document.querySelectorAll('.mtag').forEach(x=>x.classList.remove('on'));
       btn.textContent='解析這個夢 ✦';btn.disabled=false;
       renderResult(d);goTab('res');
-    }).catch(e=>{
+    }).catch(async e=>{
       toast('網路錯誤，使用本地分析');
       const d=analyse(input,selEmo,selStyle);
-      dreams.unshift(d);save();
+      if(!await archiveDream(d,btn))return;
       document.getElementById('dreamIn').value='';
       document.getElementById('char-c').textContent='0 字';
       selEmo='';document.querySelectorAll('.mtag').forEach(x=>x.classList.remove('on'));
@@ -549,9 +589,9 @@ function handleSubmit(){
       renderResult(d);goTab('res');
     });
   } else {
-    setTimeout(()=>{
+    setTimeout(async ()=>{
       const d=analyse(input,selEmo,selStyle);
-      dreams.unshift(d);save();
+      if(!await archiveDream(d,btn))return;
       document.getElementById('dreamIn').value='';
       document.getElementById('char-c').textContent='0 字';
       selEmo='';document.querySelectorAll('.mtag').forEach(x=>x.classList.remove('on'));
@@ -566,8 +606,13 @@ function renderResult(d){document.getElementById('resContent').innerHTML=bCard(d
 function aShare(id,d){const btn=document.getElementById(id);if(!btn)return;btn.onclick=()=>{const txt='🌙 '+d.title+'\n'+fmtDate(d.createdAt)+'\n\n📖 '+d.input+'\n\n✨ '+d.story+'\n\n🔍 '+d.analysis+'\n\n🎁 '+d.poem+'\n\n#夢境圖書館';navigator.clipboard.writeText(txt).then(()=>{btn.textContent='✓ 已複製！';btn.classList.add('btn-ok');setTimeout(()=>{btn.textContent='🔗 複製分享';btn.classList.remove('btn-ok');},2000);});};}
 function renderRecent(){const list=dreams.slice(0,3);const el=document.getElementById('recent-list');const empty=document.getElementById('recent-empty');if(!list.length){el.innerHTML='';empty.style.display='block';return;}empty.style.display='none';el.innerHTML=list.map(d=>'<div class="ri" onclick="openDetail(\''+d.id+'\')"><div class="ri-top"><div class="ri-title">'+d.title+'</div><div class="ri-date">'+fmtDate(d.createdAt)+'</div></div><div class="ri-text">'+d.input+'</div></div>').join('');}
 function renderLib(filter){const el=document.getElementById('libContent');const empty=document.getElementById('lib-empty');let list=filter?dreams.filter(d=>d.emotion===filter):dreams;if(!list.length){el.innerHTML='';empty.style.display='block';empty.innerHTML=filter?'🌙<br>沒有找到「'+filter+'」相關的夢':'🌙<br>還沒有封存的夢';return;}empty.style.display='none';el.innerHTML=list.map(d=>'<div class="lib-item" style="border-left-color:'+(d.color||eCol(d.emotion))+'" onclick="openDetail(\''+d.id+'\')"><div class="li-top"><div class="li-title">'+d.title+'</div><div class="li-date">'+fmtDate(d.createdAt)+'</div></div><div class="li-text">'+d.input+'</div><div class="li-tags">'+d.tags.map(t=>'<span class="li-tag">#'+t+'</span>').join('')+'</div></div>').join('');}
-function openDetail(id){const d=dreams.find(x=>x.id===id);if(!d)return;document.getElementById('detContent').innerHTML=bCard(d,true)+'<div class="action-row"><button class="btn-ghost" onclick="delDream(\''+d.id+'\')" style="color:#e07090;border-color:#e07090">🗑 刪除</button></div>';aShare('resShare',d);goTab('det');}
-function delDream(id){if(!confirm('確定要刪除這個夢嗎？'))return;dreams=dreams.filter(x=>x.id!==id);save();goTab('lib');}
+function openDetail(id){load();const d=dreams.find(x=>x.id===id);if(!d)return;document.getElementById('detContent').innerHTML=bCard(d,true)+'<div class="action-row"><button class="btn-ghost" onclick="delDream(\''+d.id+'\')" style="color:#e07090;border-color:#e07090">🗑 刪除</button></div>';aShare('resShare',d);goTab('det');}
+async function delDream(id){
+  if(!confirm('確定要刪除這個夢嗎？'))return;
+  try{await mutateDreamArchive(list=>list.filter(d=>d.id!==id));}
+  catch{toast('刪除未完成，夢境仍保留，請重試 ✦');return;}
+  goTab('lib');
+}
 window.openDetail=openDetail;window.delDream=delDream;
 const PAT=[{name:'深海探索者',icon:'🌊',emo:['平靜','迷茫'],desc:'你的內心像深海，靜謐卻深不可測。你習慣獨自思考，對情緒有高度敏感。'},{name:'天空流浪者',icon:'🪶',emo:['喜悅','興奮'],desc:'你的靈魂渴望自由，不喜歡被束縛。你對新事物充滿好奇，容易被美好的事感動。'},{name:'夜行守護者',icon:'🌑',emo:['恐懼','焦慮'],desc:'你把很多事情放在心裡。你是那種不說但很在乎的人，外表冷靜，內心有一座需要被看見的火山。'},{name:'月光詩人',icon:'🌕',emo:['悲傷','溫暖'],desc:'你感情豐富，容易被細節感動。一首歌、一個味道，就能讓你想起很多事。'}];
 function renderPA(){const el=document.getElementById('paContent');if(dreams.length<2){el.innerHTML='<div class="empty"><span class="e-icon">🧠</span>再記錄幾個夢<br>人格分析就會出現</div>';return;}const ec={};dreams.forEach(d=>{ec[d.emotion]=(ec[d.emotion]||0)+1;});const te=Object.entries(ec).sort((a,b)=>b[1]-a[1])[0]?.[0]||'迷茫';const type=PAT.find(t=>t.emo.includes(te))||PAT[0];const anx=Math.round(((ec['焦慮']||0)+(ec['恐懼']||0)+(ec['悲傷']||0))/dreams.length*100);const joy=Math.round(((ec['喜悅']||0)+(ec['溫暖']||0)+(ec['興奮']||0))/dreams.length*100);const myst=Math.round(((ec['迷茫']||0)+(ec['平靜']||0))/dreams.length*100);const tc={};dreams.forEach(d=>{const th=dTh(d.input);if(th)tc[th]=(tc[th]||0)+1;});const topTh=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,3);const thN={水:'水與情緒',飛:'自由渴望',追:'壓力逃避',家:'歸屬安全',迷:'人生迷惘',死:'結束重生',愛:'愛與連結',考:'表現焦慮',動:'本能力量'};el.innerHTML='<div class="pa-hero"><div class="pa-icon">'+type.icon+'</div><div class="pa-type">'+type.name+'</div><div class="pa-desc">'+type.desc+'</div></div><div class="infocard"><div style="font-size:.65rem;letter-spacing:.15em;color:var(--muted);margin-bottom:12px">內在能量指數（共'+dreams.length+'個夢）</div>'+gauge('焦慮/壓力',anx,eCol('焦慮'))+gauge('喜悅/溫暖',joy,eCol('喜悅'))+gauge('迷惘/沉靜',myst,eCol('迷茫'))+'</div>'+(topTh.length?'<div class="infocard">'+topTh.map(([th,n])=>'<div class="bar-row"><span class="bar-label">'+(thN[th]||th)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.round(n/dreams.length*100)+'%;background:'+(DT[th]?.color||'#9370db')+'"></div></div><span class="bar-n">'+n+'</span></div>').join('')+'</div>':'')+'<div class="infocard"><div style="font-size:.82rem;line-height:1.9;color:var(--muted)">'+(anx>50?'你的夢境透露出較高的壓力，試著每天留5分鐘給自己，只是呼吸。':'')+(joy>50?'你的夢境充滿正能量！':'')+(myst>50?'你的夢境偏向沉思，你可能正在人生的路口，需要時間。':'')+'</div></div>';}
@@ -670,7 +715,7 @@ function togSnd(k){var card=document.getElementById('snd-'+k);if(snodes[k]){snod
 function setVol(v){vol=v/100;document.getElementById('vol-v').textContent=v+'%';var r={rain:0.7,ocean:0.45,forest:0.6,cosmos:0.22};Object.keys(snodes).forEach(function(k){if(snodes[k]&&snodes[k].g)snodes[k].g.gain.value=vol*(r[k]||0.6);});}
 window.togSnd=togSnd;window.setVol=setVol;
 // API Key
-function getApiKey(){return localStorage.getItem('dlApiKey')||'';}
+function getApiKey(){try{return localStorage.getItem('dlApiKey')||'';}catch{return '';}}
 function saveApiKey(k){
   if(!k){toast('請先貼上 API Key');return;}
   const key=String(k).replace(/[\s\u200B-\u200D\uFEFF]/g,'').replace(/['‘’"“”]/g,'');
@@ -887,7 +932,7 @@ window.applyLang = function applyLang() {
 window.toggleLang = toggleLang;
 
 // 讀取語言偏好
-const savedLang=localStorage.getItem("dlLang");if(savedLang){currentLang=savedLang;}
+let savedLang;try{savedLang=localStorage.getItem("dlLang");}catch{}if(savedLang){currentLang=savedLang;}
 
 // ── LUNA AI ──
 let lunaThinking = false;
@@ -1150,7 +1195,7 @@ if(savedKey){['apiKeyInp','apiKeyInp2'].forEach(id=>{const el=document.getElemen
 (function(){
 var WORKER='https://dream-worker.rhtm9y855y.workers.dev';
 
-function getApiKey(){return localStorage.getItem('dream_trial_code')||'';}
+function getApiKey(){try{return localStorage.getItem('dream_trial_code')||'';}catch{return '';}}
 window.getApiKey=getApiKey;
 
 function saveApiKey(k){
@@ -1193,13 +1238,20 @@ window.sendToLuna=async function(text){
   }catch(e){toast('連線失敗');if(msgEl)msgEl.textContent='…我在聆聽呢。';}
 };
 
+var pendingDream=null;
 window.handleSubmit=async function(){
   var input=document.getElementById('dreamIn').value.trim();
   if(!input){toast('請先寫下你的夢境 ✦');return;}
   var btn=document.getElementById('subBtn');
+  if(btn.disabled)return;
   btn.textContent='正在進入夢境…';btn.disabled=true;
-  function done(d){
-    dreams.unshift(d);save();
+  var draft=document.getElementById('dreamIn');
+  var pendingKey=JSON.stringify([input,selEmo,selStyle]);
+  draft.readOnly=true;
+  async function done(d){
+    pendingDream={key:pendingKey,dream:d};
+    if(!await archiveDream(d,btn)){draft.readOnly=false;return;}
+    pendingDream=null;draft.readOnly=false;
     document.getElementById('dreamIn').value='';
     document.getElementById('char-c').textContent='0 字';
     selEmo='';
@@ -1207,6 +1259,7 @@ window.handleSubmit=async function(){
     btn.textContent='解析這個夢 ✦';btn.disabled=false;
     renderResult(d);goTab('res');
   }
+  if(pendingDream&&pendingDream.key===pendingKey){await done(pendingDream.dream);return;}
   var code=getApiKey();
   if(!code){
     setTimeout(function(){done(analyse(input,selEmo,selStyle));},900);
@@ -1222,7 +1275,7 @@ window.handleSubmit=async function(){
     if(d.error){toast('⚠️ '+d.error+'，使用本地分析');done(analyse(input,selEmo,selStyle));return;}
     var ai=d.result||d;
     var local=analyse(input,selEmo,selStyle);
-    done(Object.assign(local,{
+    await done(Object.assign(local,{
       title:ai.title||local.title,
       analysis:ai.analysis||local.analysis,
       story:ai.story||local.story,
