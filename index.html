@@ -224,6 +224,27 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 .line-link .tianheng-seal{border-color:rgba(132,219,174,.38);background:rgba(72,166,132,.13);color:#a5e5c8;font-size:.67rem;letter-spacing:.02em}
 .line-link .tianheng-link-copy strong{color:#bcebd4}
 .line-link .tianheng-link-arrow{color:#a5e5c8}
+/* A local-only lunar calendar for the existing dream archive. */
+.dream-calendar{margin:0 16px 14px;padding:12px;box-sizing:border-box;background:linear-gradient(145deg,rgba(41,29,81,.92),rgba(21,17,48,.95));border:1px solid rgba(183,140,255,.30);border-radius:19px;color:#f0e3ff}
+.cal-kicker{font-size:.66rem;letter-spacing:.14em;color:#e6c584;text-align:center;margin:2px 0 8px}
+.cal-nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px}
+.cal-nav button,.cal-all{box-sizing:border-box;min-height:44px;border:1px solid rgba(190,160,255,.30);border-radius:12px;background:rgba(145,104,220,.12);color:#e9d8ff;font:inherit;cursor:pointer}
+.cal-month{text-align:center;font-size:1rem;letter-spacing:.06em;color:#f4e9ff;font-weight:700}
+.cal-summary{text-align:center;font-size:.73rem;color:#cfbfe5;line-height:1.5;margin:5px 0 13px}
+.cal-grid,.cal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal-week{font-size:.69rem;color:#c7b4df;text-align:center;margin-bottom:6px}
+.cal-grid button{min-height:44px;min-width:0;padding:3px 1px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border:1px solid rgba(177,145,230,.14);border-radius:10px;background:rgba(122,86,184,.08);color:#d4c5e9;font:inherit;font-size:.78rem;cursor:pointer}
+.cal-grid button.has-records{color:#fff0c7;background:rgba(218,182,103,.10);border-color:rgba(218,182,103,.42)}
+.cal-grid button[aria-pressed="true"]{border-color:#d9b3ff;background:#6b459d;color:#fff;box-shadow:0 0 10px rgba(167,110,255,.25)}
+.cal-grid button[aria-current="date"]:not([aria-pressed="true"]){border-color:#a88bdb}
+.cal-datecount{min-height:12px;line-height:1;font-size:.63rem;font-weight:700;color:#e5c27a}
+.cal-grid button[aria-pressed="true"] .cal-datecount{color:#fff0c7}
+.dream-calendar button:focus-visible{outline:2px solid #f0d49a;outline-offset:1px}
+.cal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.cal-filter-label{font-size:.75rem;color:#e1d2f4;line-height:1.5;min-width:0}
+.cal-all{padding:6px 12px;flex:none;font-size:.72rem}
+.cal-all[aria-pressed="true"]{border-color:#b49bde;color:#fff}
+@media(max-width:389px){.dream-calendar{margin-left:10px;margin-right:10px;padding:9px}}
 </style>
 <link rel="stylesheet" href="dream-luxury-v3.css?v=20260925-0742">
 <link rel="stylesheet" href="dream-reference-v1.css?v=20260927-6">
@@ -388,6 +409,14 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 </div>
 <div id="v-lib" class="view">
   <div class="pg-hd"><h2>📚 夢境圖書館</h2><p>你封存的每一個夢</p></div>
+  <section class="dream-calendar" id="dreamCalendar" aria-labelledby="calKicker">
+    <h3 class="cal-kicker" id="calKicker">✦ Luna 月之夢曆 ✦</h3>
+    <div class="cal-nav"><button id="calPrev" type="button" aria-label="上個月">‹</button><div class="cal-month" id="calMonth"></div><button id="calNext" type="button" aria-label="下個月">›</button></div>
+    <p class="cal-summary" id="calSummary"></p>
+    <div class="cal-week" id="calWeek"></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-foot"><div class="cal-filter-label" id="calFilter" role="status" aria-live="polite"></div><button class="cal-all" type="button" id="calAll" aria-pressed="true">全部夢境</button></div>
+  </section>
   <div id="libContent"></div><div id="lib-empty" class="lib-empty" style="display:none">🌙<br>還沒有封存的夢</div>
 </div>
 <div id="v-det" class="view"><button class="back-btn" onclick="goTab('lib')">← 返回圖書館</button><div id="detContent"></div></div>
@@ -514,7 +543,7 @@ window.setEmo=setEmo;window.openEmo=openEmo;window.closeEmo=closeEmo;
 (function(){const d=new Date();const day=['日','一','二','三','四','五','六'][d.getDay()];const el=document.getElementById('rec-date');if(el)el.textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+day;})();
 const AV=['home','rec','res','lib','det','pa','col','rank','aff','chat','ambient'];
 const TM={home:'tb-home',lib:'tb-lib',aff:'tb-aff',chat:'tb-chat'};
-function goTab(v){if(['home','lib','pa','col','rank'].includes(v))load();AV.forEach(id=>document.getElementById('v-'+id)?.classList.remove('on'));document.getElementById('v-'+v)?.classList.add('on');Object.entries(TM).forEach(([k,id])=>document.getElementById(id)?.classList.toggle('on',k===v));if(v==='home')renderRecent();if(v==='lib')renderLib(null);if(v==='pa')renderPA();if(v==='col')renderCol();if(v==='rank')renderRank();if(v==='aff')renderDeclTabs();if(v==='chat')initChat();if(v==='ambient'){}window.scrollTo(0,0);}
+function goTab(v){if(v==='lib'&&document.getElementById('v-res')?.classList.contains('on')){calendarDay=null;calendarMonth=new Date();}if(['home','lib','pa','col','rank'].includes(v))load();AV.forEach(id=>document.getElementById('v-'+id)?.classList.remove('on'));document.getElementById('v-'+v)?.classList.add('on');Object.entries(TM).forEach(([k,id])=>document.getElementById(id)?.classList.toggle('on',k===v));if(v==='home')renderRecent();if(v==='lib')renderLib(null);if(v==='pa')renderPA();if(v==='col')renderCol();if(v==='rank')renderRank();if(v==='aff')renderDeclTabs();if(v==='chat')initChat();if(v==='ambient'){}window.scrollTo(0,0);}
 window.goTab=goTab;
 function findLuna(){goTab('home');setTimeout(function(){var i=document.getElementById('luna-input');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'});}},200);}window.findLuna=findLuna;
 
@@ -630,7 +659,46 @@ function bCard(d,ss){const col=d.color||eCol(d.emotion);return'<div class="dream
 function renderResult(d){document.getElementById('resContent').innerHTML=bCard(d,true);aShare('resShare',d);}
 function aShare(id,d){const btn=document.getElementById(id);if(!btn)return;btn.onclick=()=>{const txt='🌙 '+d.title+'\n'+fmtDate(d.createdAt)+'\n\n📖 '+d.input+'\n\n✨ '+d.story+'\n\n🔍 '+d.analysis+'\n\n🎁 '+d.poem+'\n\n#夢境圖書館';navigator.clipboard.writeText(txt).then(()=>{btn.textContent='✓ 已複製！';btn.classList.add('btn-ok');setTimeout(()=>{btn.textContent='🔗 複製分享';btn.classList.remove('btn-ok');},2000);});};}
 function renderRecent(){const list=dreams.slice(0,3);const el=document.getElementById('recent-list');const empty=document.getElementById('recent-empty');if(!list.length){el.innerHTML='';empty.style.display='block';return;}empty.style.display='none';el.innerHTML=list.map(d=>'<div class="ri" onclick="openDetail(\''+d.id+'\')"><div class="ri-top"><div class="ri-title">'+d.title+'</div><div class="ri-date">'+fmtDate(d.createdAt)+'</div></div><div class="ri-text">'+d.input+'</div></div>').join('');}
-function renderLib(filter){const el=document.getElementById('libContent');const empty=document.getElementById('lib-empty');let list=filter?dreams.filter(d=>d.emotion===filter):dreams;if(!list.length){el.innerHTML='';empty.style.display='block';empty.innerHTML=filter?'🌙<br>沒有找到「'+filter+'」相關的夢':'🌙<br>還沒有封存的夢';return;}empty.style.display='none';el.innerHTML=list.map(d=>'<div class="lib-item" style="border-left-color:'+(d.color||eCol(d.emotion))+'" onclick="openDetail(\''+d.id+'\')"><div class="li-top"><div class="li-title">'+d.title+'</div><div class="li-date">'+fmtDate(d.createdAt)+'</div></div><div class="li-text">'+d.input+'</div><div class="li-tags">'+d.tags.map(t=>'<span class="li-tag">#'+t+'</span>').join('')+'</div></div>').join('');}
+// Calendar uses exactly the same local day key as the existing archive display.
+let calendarMonth=new Date(),calendarDay=null;
+function calendarKey(date){return fmtDate(date);}
+function calendarCopy(){return currentLang==='en'?{title:'✦ Luna Dream Calendar ✦',prev:'Previous month',next:'Next month',all:'All dreams',week:['Su','Mo','Tu','We','Th','Fr','Sa'],summary:n=>n+' saved this month · local dates',filter:(d,n)=>d+' · '+n+' records',total:n=>'All saved dreams · '+n,day:(d,n)=>d+', '+n+' saved dreams',empty:'No records on this date'}:{title:'✦ Luna 月之夢曆 ✦',prev:'上個月',next:'下個月',all:'全部夢境',week:['日','一','二','三','四','五','六'],summary:n=>'本月收藏 '+n+' 則 · 依收藏日期',filter:(d,n)=>d+' · '+n+' 則紀錄',total:n=>'全部收藏 · '+n+' 則',day:(d,n)=>d+'，'+n+' 則紀錄',empty:'這一天還沒有夢境紀錄'};}
+function renderDreamCalendar(){
+  const copy=calendarCopy(),year=calendarMonth.getFullYear(),month=calendarMonth.getMonth();
+  const counts=new Map();
+  for(const d of dreams){const date=new Date(d.createdAt);if(!Number.isFinite(date.getTime()))continue;const key=calendarKey(date);counts.set(key,(counts.get(key)||0)+1);}
+  const first=new Date(year,month,1),numDays=new Date(year,month+1,0).getDate();
+  const grid=document.getElementById('calGrid'),week=document.getElementById('calWeek');
+  document.getElementById('calKicker').textContent=copy.title;
+  document.getElementById('calPrev').setAttribute('aria-label',copy.prev);
+  document.getElementById('calNext').setAttribute('aria-label',copy.next);
+  document.getElementById('calMonth').textContent=currentLang==='en'?first.toLocaleString('en',{month:'long',year:'numeric'}):year+' 年 '+(month+1)+' 月';
+  week.replaceChildren(...copy.week.map(t=>{const e=document.createElement('span');e.textContent=t;return e;}));
+  grid.replaceChildren();
+  for(let i=0;i<first.getDay();i++){const e=document.createElement('span');e.setAttribute('aria-hidden','true');grid.append(e);}
+  let total=0;
+  const today=calendarKey(new Date());
+  for(let day=1;day<=numDays;day++){
+    const date=calendarKey(new Date(year,month,day)),n=counts.get(date)||0;total+=n;
+    const button=document.createElement('button'),label=document.createElement('span'),count=document.createElement('span');
+    button.type='button';button.dataset.date=date;button.setAttribute('aria-label',copy.day(date,n));button.setAttribute('aria-pressed',String(calendarDay===date));
+    if(date===today)button.setAttribute('aria-current','date');
+    if(n)button.classList.add('has-records');
+    label.textContent=String(day);count.className='cal-datecount';count.textContent=n?String(n):'';
+    button.append(label,count);button.addEventListener('click',()=>{load();calendarDay=date;renderLib(null);document.querySelector('#calGrid [data-date="'+date+'"]')?.focus({preventScroll:true});});
+    grid.append(button);
+  }
+  document.getElementById('calSummary').textContent=copy.summary(total);
+  document.getElementById('calFilter').textContent=calendarDay?copy.filter(calendarDay,counts.get(calendarDay)||0):copy.total(dreams.length);
+  const all=document.getElementById('calAll');all.textContent=copy.all;all.setAttribute('aria-pressed',String(calendarDay===null));
+}
+function shiftDreamMonth(step){
+  load();calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+step,1);calendarDay=null;renderLib(null);
+}
+document.getElementById('calPrev').addEventListener('click',()=>shiftDreamMonth(-1));
+document.getElementById('calNext').addEventListener('click',()=>shiftDreamMonth(1));
+document.getElementById('calAll').addEventListener('click',()=>{load();calendarDay=null;renderLib(null);});
+function renderLib(filter){renderDreamCalendar();const el=document.getElementById('libContent');const empty=document.getElementById('lib-empty');let list=filter?dreams.filter(d=>d.emotion===filter):dreams;if(calendarDay)list=list.filter(d=>calendarKey(d.createdAt)===calendarDay);if(!list.length){el.innerHTML='';empty.style.display='block';empty.innerHTML=calendarDay?'🌙<br>'+calendarCopy().empty:filter?'🌙<br>沒有找到「'+filter+'」相關的夢':'🌙<br>還沒有封存的夢';return;}empty.style.display='none';el.innerHTML=list.map(d=>'<div class="lib-item" style="border-left-color:'+(d.color||eCol(d.emotion))+'" onclick="openDetail(\''+d.id+'\')"><div class="li-top"><div class="li-title">'+d.title+'</div><div class="li-date">'+fmtDate(d.createdAt)+'</div></div><div class="li-text">'+d.input+'</div><div class="li-tags">'+d.tags.map(t=>'<span class="li-tag">#'+t+'</span>').join('')+'</div></div>').join('');}
 function openDetail(id){load();const d=dreams.find(x=>x.id===id);if(!d)return;document.getElementById('detContent').innerHTML=bCard(d,true)+'<div class="action-row"><button class="btn-ghost" onclick="delDream(\''+d.id+'\')" style="color:#e07090;border-color:#e07090">🗑 刪除</button></div>';aShare('resShare',d);goTab('det');}
 async function delDream(id){
   if(!confirm('確定要刪除這個夢嗎？'))return;
@@ -918,6 +986,7 @@ window.applyLang = function applyLang() {
   const libP = document.querySelector('#v-lib .pg-hd p');
   if(libH2) libH2.textContent = L.libTitle;
   if(libP) libP.textContent = L.libDesc;
+  if(document.getElementById('v-lib').classList.contains('on'))renderLib(null);
 
   // PA
   const paH2 = document.querySelector('#v-pa .pg-hd h2');
