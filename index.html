@@ -99,9 +99,12 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 .action-row{display:flex;gap:8px;margin:12px 16px}
 .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:12px;padding:10px 14px;font-size:.78rem;font-family:'Noto Serif TC',serif;cursor:pointer;flex:1;text-align:center}
 .btn-ok{color:#4ecf8a!important;border-color:#4ecf8a!important}
-.lib-item{margin:0 16px 10px;background:var(--card);border:1px solid var(--border);border-left:3px solid;border-radius:18px;padding:16px;cursor:pointer}
-.li-top{display:flex;justify-content:space-between;margin-bottom:6px}
-.li-title{color:var(--glow2);font-size:.95rem;font-weight:600}.li-date{font-size:.66rem;color:var(--muted)}
+.lib-item{display:block;position:relative;width:calc(100% - 32px);min-height:44px;box-sizing:border-box;margin:0 16px 10px;background:var(--card);border:1px solid var(--border);border-left:3px solid;border-radius:18px;padding:16px 38px 16px 16px;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.lib-item:focus-visible{outline:2px solid #e6c584;outline-offset:2px}
+.lib-item:active{background:rgba(128,90,201,.18)}
+.li-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.li-title{color:var(--glow2);font-size:.95rem;font-weight:600;min-width:0;overflow-wrap:anywhere}.li-date{flex:none;white-space:nowrap;font-size:.66rem;color:var(--muted)}
+.li-chevron{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.25rem;line-height:1;color:#c8afea}
 .li-text{font-size:.78rem;color:rgba(200,185,255,0.7);line-height:1.6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .li-tags{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .li-tag{font-size:.6rem;padding:3px 10px;border-radius:10px;border:1px solid var(--border);color:var(--muted)}
@@ -419,7 +422,7 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
   </section>
   <div id="libContent"></div><div id="lib-empty" class="lib-empty" style="display:none">🌙<br>還沒有封存的夢</div>
 </div>
-<div id="v-det" class="view"><button class="back-btn" onclick="goTab('lib')">← 返回圖書館</button><div id="detContent"></div></div>
+<div id="v-det" class="view"><button class="back-btn" id="detBack" onclick="returnToDreamArchive()">← 返回圖書館</button><div id="detContent"></div></div>
 <div id="v-pa" class="view"><div class="pg-hd"><h2>🧠 人格分析</h2><p>你的夢境透露的靈魂特質</p></div><div id="paContent"></div></div>
 <div id="v-col" class="view"><div class="pg-hd"><h2>🎴 收藏卡片</h2><p>點選卡片查看完整內容</p></div><div id="colContent"></div></div>
 <div id="v-rank" class="view"><div class="pg-hd"><h2>🏆 夢境排行</h2><p>你最離奇的夢</p></div><div id="rankContent"></div></div>
@@ -698,13 +701,41 @@ function shiftDreamMonth(step){
 document.getElementById('calPrev').addEventListener('click',()=>shiftDreamMonth(-1));
 document.getElementById('calNext').addEventListener('click',()=>shiftDreamMonth(1));
 document.getElementById('calAll').addEventListener('click',()=>{load();calendarDay=null;renderLib(null);});
-function renderLib(filter){renderDreamCalendar();const el=document.getElementById('libContent');const empty=document.getElementById('lib-empty');let list=filter?dreams.filter(d=>d.emotion===filter):dreams;if(calendarDay)list=list.filter(d=>calendarKey(d.createdAt)===calendarDay);if(!list.length){el.innerHTML='';empty.style.display='block';empty.innerHTML=calendarDay?'🌙<br>'+calendarCopy().empty:filter?'🌙<br>沒有找到「'+filter+'」相關的夢':'🌙<br>還沒有封存的夢';return;}empty.style.display='none';el.innerHTML=list.map(d=>'<div class="lib-item" style="border-left-color:'+(d.color||eCol(d.emotion))+'" onclick="openDetail(\''+d.id+'\')"><div class="li-top"><div class="li-title">'+d.title+'</div><div class="li-date">'+fmtDate(d.createdAt)+'</div></div><div class="li-text">'+d.input+'</div><div class="li-tags">'+d.tags.map(t=>'<span class="li-tag">#'+t+'</span>').join('')+'</div></div>').join('');}
-function openDetail(id){load();const d=dreams.find(x=>x.id===id);if(!d)return;document.getElementById('detContent').innerHTML=bCard(d,true)+'<div class="action-row"><button class="btn-ghost" onclick="delDream(\''+d.id+'\')" style="color:#e07090;border-color:#e07090">🗑 刪除</button></div>';aShare('resShare',d);goTab('det');}
+let archiveReturnId=null;
+function makeArchiveRow(d){
+  const row=document.createElement('button'),top=document.createElement('span'),title=document.createElement('span'),date=document.createElement('span'),preview=document.createElement('span'),tags=document.createElement('span'),arrow=document.createElement('span');
+  row.type='button';row.className='lib-item';row.dataset.dreamId=d.id;row.style.borderLeftColor=d.color||eCol(d.emotion);
+  row.setAttribute('aria-label',(currentLang==='en'?'Open dream: ':'開啟夢境：')+d.title+'，'+fmtDate(d.createdAt));
+  top.className='li-top';title.className='li-title';title.textContent=d.title;date.className='li-date';date.textContent=fmtDate(d.createdAt);top.append(title,date);
+  preview.className='li-text';preview.textContent=d.input;
+  tags.className='li-tags';d.tags.forEach(t=>{const tag=document.createElement('span');tag.className='li-tag';tag.textContent='#'+t;tags.append(tag);});
+  arrow.className='li-chevron';arrow.setAttribute('aria-hidden','true');arrow.textContent='›';
+  row.append(top,preview,tags,arrow);
+  row.addEventListener('click',()=>openDetail(d.id,true));
+  return row;
+}
+function renderLib(filter){
+  renderDreamCalendar();const el=document.getElementById('libContent'),empty=document.getElementById('lib-empty');
+  let list=filter?dreams.filter(d=>d.emotion===filter):dreams;
+  if(calendarDay)list=list.filter(d=>calendarKey(d.createdAt)===calendarDay);
+  el.replaceChildren();
+  if(!list.length){empty.style.display='block';empty.innerHTML=calendarDay?'🌙<br>'+calendarCopy().empty:filter?'🌙<br>沒有找到「'+filter+'」相關的夢':'🌙<br>還沒有封存的夢';return;}
+  empty.style.display='none';el.append(...list.map(makeArchiveRow));
+}
+function returnToDreamArchive(){
+  const id=archiveReturnId;archiveReturnId=null;
+  goTab('lib');
+  const rows=[...document.querySelectorAll('#libContent button.lib-item')];
+  const target=rows.find(row=>row.dataset.dreamId===id)||document.querySelector('#calGrid button[aria-pressed="true"]')||document.getElementById('calAll');
+  target?.focus();
+}
+window.returnToDreamArchive=returnToDreamArchive;
+function openDetail(id,fromArchive=false){load();const d=dreams.find(x=>x.id===id);if(!d)return;archiveReturnId=fromArchive?id:null;document.getElementById('detContent').innerHTML=bCard(d,true)+'<div class="action-row"><button class="btn-ghost" onclick="delDream(\''+d.id+'\')" style="color:#e07090;border-color:#e07090">🗑 刪除</button></div>';aShare('resShare',d);goTab('det');document.getElementById('detBack').focus();}
 async function delDream(id){
   if(!confirm('確定要刪除這個夢嗎？'))return;
   try{await mutateDreamArchive(list=>list.filter(d=>d.id!==id));}
   catch{toast('刪除未完成，夢境仍保留，請重試 ✦');return;}
-  goTab('lib');
+  returnToDreamArchive();
 }
 window.openDetail=openDetail;window.delDream=delDream;
 const PAT=[{name:'深海探索者',icon:'🌊',emo:['平靜','迷茫'],desc:'你的內心像深海，靜謐卻深不可測。你習慣獨自思考，對情緒有高度敏感。'},{name:'天空流浪者',icon:'🪶',emo:['喜悅','興奮'],desc:'你的靈魂渴望自由，不喜歡被束縛。你對新事物充滿好奇，容易被美好的事感動。'},{name:'夜行守護者',icon:'🌑',emo:['恐懼','焦慮'],desc:'你把很多事情放在心裡。你是那種不說但很在乎的人，外表冷靜，內心有一座需要被看見的火山。'},{name:'月光詩人',icon:'🌕',emo:['悲傷','溫暖'],desc:'你感情豐富，容易被細節感動。一首歌、一個味道，就能讓你想起很多事。'}];
