@@ -269,6 +269,67 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 .share-status{min-height:1.4em;margin:7px 0 0;color:#f2d2a5;font-size:.74rem;line-height:1.5}
 .share-dialog :focus-visible,.dream-share-preview:focus-visible{outline:2px solid #f0d49a;outline-offset:2px}
 .share-dialog [hidden]{display:none!important}
+/* Luna's interactive dream studio: editorial moonlight, three distinct rooms. */
+.explore-entry{display:flex;align-items:center;gap:14px;min-height:78px;box-sizing:border-box;width:calc(100% - 28px);margin:11px 14px 4px;padding:12px 14px;background:radial-gradient(ellipse at 86% 15%,rgba(204,167,255,.32),transparent 49%),linear-gradient(125deg,#33234f,#211330 70%);border:1px solid rgba(225,191,125,.46);border-radius:21px;color:#fff2d1;cursor:pointer;font:inherit;text-align:left;position:relative;overflow:hidden}
+.explore-entry .ex-seal{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid #d7b779;border-radius:50%;color:#ffe4a6;background:radial-gradient(circle,rgba(223,190,128,.22),rgba(116,73,174,.15));font-size:1.3rem;box-shadow:0 0 20px #bd91ef35}
+.explore-entry .ex-copy{flex:1;min-width:0}.ex-copy .ex-kicker{display:block;color:#e8c98f;font-size:.62rem;letter-spacing:.13em;margin-bottom:4px}.ex-copy strong{display:block;font-size:.99rem;line-height:1.35}.ex-copy small{display:block;color:#e3d4f1;font-size:.73rem;line-height:1.5;margin-top:3px}.ex-entry-arrow{color:#e7c786;font-size:1.5rem;flex:none}
+#v-explore{color:#f1e7ff;padding-bottom:36px}
+.explore-shell{margin:0 14px}
+.explore-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 0 8px}
+.explore-back{min-height:44px;padding:8px 11px;border:1px solid #b99ae742;border-radius:13px;background:#2a1c4678;color:#e5d5f5;font:inherit;font-size:.78rem;cursor:pointer}
+.explore-local{font-size:.68rem;color:#e1c891;letter-spacing:.04em;text-align:right}
+.explore-hero{position:relative;border:1px solid rgba(229,196,128,.42);border-radius:24px;overflow:hidden;background:linear-gradient(150deg,#2a1b4d,#110c27);box-shadow:0 10px 30px #09051680}
+.explore-hero-art{display:block;width:100%;height:auto;aspect-ratio:420/180}
+.explore-hero-copy{padding:18px 18px 20px;background:linear-gradient(180deg,rgba(32,21,57,.95),rgba(19,12,39,.96))}
+.explore-eyebrow{color:#e6c786;font-size:.67rem;letter-spacing:.18em;margin:0 0 5px}
+.explore-title{font-size:1.56rem;line-height:1.35;letter-spacing:.025em;margin:0;color:#f9eed5;font-weight:700}
+.explore-lead{font-size:.84rem;line-height:1.75;color:#e0d3ed;margin:8px 0 0}
+.explore-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:13px 0}
+.explore-flow>span{padding:10px 3px;background:#241938;border:1px solid #a489d52c;border-radius:13px;text-align:center;font-size:.73rem;color:#d8c8ee;line-height:1.5}
+.explore-flow>span>b{display:block;color:#dfbd83;font-size:.69rem;letter-spacing:.06em;margin-bottom:3px}
+.explore-flow>span[aria-current="step"]{background:linear-gradient(135deg,#4c3068,#352047);border-color:#e0bd7f;color:#fff0d3}
+.explore-panel{margin:12px 0;padding:18px;border:1px solid #a484d744;border-radius:20px;background:linear-gradient(145deg,#281b45,#1b1235)}
+.explore-panel h2{font-size:1.28rem;margin:0 0 6px;color:#f7e8c5;line-height:1.4}
+.explore-panel h3{font-size:.92rem;color:#f3e1ba;line-height:1.55;margin:14px 0 7px}
+.explore-panel p{font-size:.82rem;line-height:1.7;color:#dfd1ee;margin:7px 0 12px}
+.explore-story{border-left:2px solid #e2bd7b;padding:10px 12px;margin:12px 0;background:rgba(200,165,238,.07);border-radius:0 12px 12px 0;font-size:.83rem;line-height:1.8;color:#f0e3ff}
+.explore-story small{display:block;color:#e7c98e;font-size:.65rem;letter-spacing:.1em;margin-bottom:6px}
+.explore-chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.explore-chip{min-height:44px;min-width:44px;box-sizing:border-box;padding:8px 12px;border:1px solid #b89be34d;border-radius:99px;background:#302247;color:#dfd1f1;font:inherit;font-size:.76rem;cursor:pointer}
+.explore-chip[aria-pressed="true"]{border-color:#debf84;background:#66487b;color:#fff0d0;box-shadow:0 0 12px #d5a75d30}
+.explore-chip:disabled{opacity:.7}
+.explore-panel label{display:block;margin:13px 0 6px;color:#f1ddb1;font-size:.78rem;line-height:1.45}
+.explore-field{display:block;box-sizing:border-box;width:100%;min-height:44px;max-width:100%;border:1px solid #a88bd84f;border-radius:13px;padding:10px 11px;background:#18102c;color:#f6edff;font:inherit;font-size:16px;line-height:1.5;resize:vertical;overflow-wrap:anywhere}
+.explore-field::placeholder{color:#b3a0cd;font-size:.76rem}
+.explore-question{margin:12px 0;padding:14px;border:1px solid #d5b77844;border-radius:16px;background:linear-gradient(145deg,#3a294b,#22182f)}
+.explore-question .ex-q-no{font-size:.68rem;color:#e1c38a;letter-spacing:.12em}
+.explore-question label{margin:7px 0 9px;font-size:.93rem;line-height:1.55;color:#f3e6c8}
+.explore-question p{font-size:.73rem;margin:0 0 10px;color:#d6c4e9}
+.explore-primary,.explore-secondary{display:block;box-sizing:border-box;width:100%;min-height:46px;cursor:pointer;border-radius:15px;font:inherit;font-size:.83rem;font-weight:600;text-align:center;padding:10px 14px}
+.explore-primary{border:1px solid #e0ba78;background:linear-gradient(135deg,#74529b,#52346e);color:#fff3d5;box-shadow:0 4px 12px #0f082c5e}
+.explore-secondary{border:1px solid #b394e44c;background:#2e2047;color:#e7d6f8}
+.explore-actions{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin:16px 0 3px}
+.explore-action-single{margin:10px 0}
+.explore-note{font-size:.7rem!important;color:#bfb0d4!important;line-height:1.65!important;margin:12px 2px!important}
+.explore-note a{color:#e0c58f;text-underline-offset:2px}
+.explore-exhibit{margin:13px 0;padding:18px;position:relative;overflow:hidden;border:1px solid #dabb8499;border-radius:21px;background:radial-gradient(ellipse at 85% 0,#864cb65c,transparent 65%),linear-gradient(145deg,#36214c,#17102b);box-shadow:inset 0 0 25px #ce9bff14}
+.explore-exhibit:before{content:"✧";position:absolute;right:18px;top:12px;color:#e4c789;font-size:1.7rem;pointer-events:none}
+.exhibit-kicker{font-size:.65rem;letter-spacing:.14em;color:#dfc38b;margin-bottom:9px}
+.exhibit-line{font-size:1.09rem;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;color:#f7ecd7;min-height:52px;margin:9px 0 14px}
+.exhibit-divider{border:0;border-top:1px solid #b797d842;margin:13px 0}
+.exhibit-index{font-size:.69rem;letter-spacing:.05em;color:#e3c78b;margin:8px 0 3px}
+.exhibit-value{font-size:.78rem;white-space:pre-wrap;overflow-wrap:anywhere;color:#e6d8f2;line-height:1.6}
+.explore-complete{padding:14px;border:1px solid #d6bc80;border-radius:14px;background:#49365b;color:#f8e6b6;font-size:.82rem;line-height:1.6;margin:12px 0}
+.explore-entry:focus-visible,#v-explore :focus-visible{outline:2px solid #ffdf96;outline-offset:3px}
+.explore-hero.is-journey .explore-hero-art{display:none}
+.explore-hero.is-journey .explore-hero-copy{padding:11px 15px;position:relative}
+.explore-hero.is-journey .explore-title{font-size:1.16rem}
+.explore-hero.is-journey .explore-lead{display:none}
+.explore-hero.is-journey .explore-hero-copy:after{content:"✧";position:absolute;right:19px;top:12px;color:#e5c786;font-size:1.9rem;pointer-events:none}
+.explore-panel>.explore-eyebrow{font-size:.67rem;color:#e6c786;letter-spacing:.14em;margin:0 0 6px}
+#v-explore h1:focus,#v-explore h2:focus{outline:none}
+#v-explore [hidden]{display:none!important}
+@media(max-width:380px){.explore-shell{margin:0 10px}.explore-panel{padding:14px}.explore-hero-copy{padding:15px}.explore-title{font-size:1.32rem}.explore-flow{gap:4px}}
 </style>
 <link rel="stylesheet" href="dream-luxury-v3.css?v=20260925-0742">
 <link rel="stylesheet" href="dream-reference-v1.css?v=20260927-6">
@@ -350,6 +411,10 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
   <!-- 首頁主入口：記錄夢境 -->
    <div class="dream-primary" onclick="goTab('rec')"><div class="dream-primary-icon">夢</div><div class="dream-primary-copy"><strong>把昨夜的夢，放進圖書館</strong><small>Luna 將為你閱讀潛意識留下的訊息</small></div><div class="dream-primary-arrow">›</div></div>
 
+  <button class="explore-entry" type="button" id="openExplore">
+    <span class="ex-seal" aria-hidden="true">✧</span><span class="ex-copy"><span class="ex-kicker" id="exploreEntryKicker">NEW · LUNA DREAM STUDIO</span><strong id="exploreEntryTitle">Luna・夢境探索室</strong><small id="exploreEntryDesc">看見畫面、找到聯想，創作自己的夢之展櫃</small></span><span class="ex-entry-arrow" aria-hidden="true">›</span>
+  </button>
+
   <a class="tianheng-link" href="https://jacky95188888.github.io/-/" referrerpolicy="no-referrer" aria-label="探索天衡・九維命理">
     <span class="tianheng-seal" aria-hidden="true">衡</span>
     <span class="tianheng-link-copy"><strong>天衡・九維命理</strong><small>繼續探索東方命理與自我認識</small></span>
@@ -403,6 +468,59 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
     </div>
   </div>
   <div style="height:8px"></div>
+</div>
+<div id="v-explore" class="view">
+  <div class="explore-shell">
+    <div class="explore-top"><button class="explore-back" type="button" id="exploreHome">← 返回首頁</button><span class="explore-local" id="exploreLocal">✧ 本機練習 · 不上傳</span></div>
+    <div class="explore-hero">
+      <svg class="explore-hero-art" viewBox="0 0 420 180" role="img" aria-label="月光下的車站與金色紙鶴 / Moonlit station and golden paper crane" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="exNight" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b123c"/><stop offset=".58" stop-color="#463064"/><stop offset="1" stop-color="#10223d"/></linearGradient><radialGradient id="exMoon" cx=".5" cy=".5" r=".5"><stop stop-color="#f7daa8" stop-opacity=".9"/><stop offset=".52" stop-color="#dbae84" stop-opacity=".28"/><stop offset="1" stop-color="#c8a6ff" stop-opacity="0"/></radialGradient><linearGradient id="exRail" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8c70b6"/><stop offset="1" stop-color="#3b3155"/></linearGradient><linearGradient id="exPaper"><stop stop-color="#fff2c3"/><stop offset="1" stop-color="#bd8a55"/></linearGradient></defs>
+  <rect width="420" height="180" fill="url(#exNight)"/><circle cx="289" cy="57" r="78" fill="url(#exMoon)"/><circle cx="289" cy="57" r="25" fill="#f5dba7"/><circle cx="281" cy="52" r="22" fill="#e1bc90" opacity=".27"/>
+  <path d="M0 116 Q55 65 111 113 Q151 74 197 117 Q258 75 305 112 Q361 68 420 113 V180H0Z" fill="#252c4a"/><path d="M0 132 Q90 98 157 127 T300 127 T420 123V180H0Z" fill="#15233d"/>
+  <g fill="#e7c9ff" opacity=".9"><circle cx="22" cy="20" r="1"/><circle cx="45" cy="42" r="1.5"/><circle cx="78" cy="17" r="1"/><circle cx="105" cy="63" r="1.5"/><circle cx="145" cy="24" r="1"/><circle cx="165" cy="47" r="1"/><circle cx="222" cy="22" r="1.3"/><circle cx="337" cy="13" r="1.5"/><circle cx="379" cy="41" r="1"/><circle cx="400" cy="18" r="1.5"/></g>
+  <g stroke="#ead2a1" stroke-width="1" opacity=".8"><path d="M67 37v10m-5-5h10M206 39v8m-4-4h8M361 70v9m-4.5-4.5h9"/></g>
+  <path d="M19 180V95 H153V180" fill="#201b38" stroke="#866ca7"/><path d="M7 96L86 62L163 96Z" fill="#362548" stroke="#c39c91"/><path d="M31 95V180M142 95V180" stroke="#ad88b1" stroke-width="3"/><path d="M52 180V121Q86 85 120 121V180" fill="#48345d" stroke="#b192b9"/><path d="M60 179V127Q86 100 112 127V179" fill="#f4cc8b" opacity=".26"/>
+  <rect x="72" y="106" width="18" height="31" rx="2" fill="#f6cd86" opacity=".82"/><path d="M81 106V137M72 121H90" stroke="#7d5379" stroke-width="1.5"/>
+  <path d="M148 132H420V180H143Z" fill="#222745"/><path d="M147 144H420M180 157H420M225 172H420" stroke="#7c678e" opacity=".43"/><path d="M222 121L177 180M257 121L337 180" stroke="url(#exRail)" stroke-width="4"/><g stroke="#a28bbe" opacity=".58"><path d="M210 135h68M203 141h86M194 151h109M184 163h139M174 176h169" stroke-width="2"/></g>
+  <g transform="translate(262 81)" fill="url(#exPaper)" stroke="#f5dbad" stroke-width="1.1" stroke-linejoin="round"><path d="M0 18L33 1L17 27L-14 32L-7 22Z"/><path d="M17 27L36 38L11 36L-14 32Z" fill="#a68067"/><path d="M17 27L24 6L37 -4L33 17Z"/><path d="M37 -4L46 -10L43 0L33 17Z"/><path d="M-7 22L-19 4L0 18Z" fill="#bfa1a5"/></g>
+  <path d="M320 126Q349 115 382 123" fill="none" stroke="#c9a3e9" stroke-dasharray="2 5" opacity=".7"/><text x="337" y="160" font-size="9" letter-spacing="2" fill="#e6c58e">LUNA · 01</text>
+</svg>
+      <div class="explore-hero-copy"><p class="explore-eyebrow" id="exploreHeroKicker">LUNA · THE DREAM STUDIO</p><h1 class="explore-title" id="exploreTitle" tabindex="-1">夢境探索室</h1><p class="explore-lead" id="exploreLead">Luna 陪你走過三個小房間。先觀察，再聯想，最後把夢變成屬於自己的創作。</p></div>
+    </div>
+    <div id="exploreStartPanel">
+      <div class="explore-flow" aria-label="探索步驟"><span><b>01</b><span id="exploreStartStep1">夢裡看見</span></span><span><b>02</b><span id="exploreStartStep2">我的聯想</span></span><span><b>03</b><span id="exploreStartStep3">創作展櫃</span></span></div>
+      <div class="explore-panel"><p class="explore-eyebrow" id="exploreDemoLabel">✦ 虛構示例 · 無需輸入自己的夢</p><h2 id="exploreDemoTitle">月台上的紙鶴</h2><div class="explore-story"><small id="exploreDemoStoryLabel">今日展品 · 原創虛構夢境</small><span id="exploreDemoStory">月光照著一座空無一人的車站。一隻金色紙鶴從我的手心飛向遠方。我沒有追上去，只站在月台上，看著它消失在星光裡。</span></div><button id="exploreDemoStart" type="button" class="explore-primary">用這個虛構夢開始 ›</button>
+      <button id="explorePersonalStart" type="button" class="explore-secondary explore-action-single">用自己的夢練習</button><p class="explore-note" id="exploreStartPrivacy">不必登入、不會儲存；離開或重新整理會失去未另行記錄的內容。</p></div>
+    </div>
+    <div id="exploreJourney" hidden>
+      <div class="explore-flow" aria-label="探索步驟" id="exploreProgress"><span data-ex-progress="1"><b>01</b><span id="exploreStep1Name">夢裡看見</span></span><span data-ex-progress="2"><b>02</b><span id="exploreStep2Name">我的聯想</span></span><span data-ex-progress="3"><b>03</b><span id="exploreStep3Name">創作展櫃</span></span></div>
+      <div class="explore-panel" id="exploreOne">
+        <p class="explore-eyebrow" id="exploreMode"></p><h2 id="exploreOneTitle" tabindex="-1">夢裡看見</h2><p id="exploreOneHint">先觀察眼前所見，再選擇感受。感受是你的選擇，不是夢文已經寫出的答案。</p>
+        <div class="explore-story" id="exploreStoryMini"><small id="exploreStoryMiniLabel">虛構夢的線索</small><span id="exploreStoryMiniText">月光、空月台、金色紙鶴。有哪個畫面最讓你想停留？</span></div>
+        <div class="explore-chip-row" id="exploreMotifChips" role="group" aria-label="選擇虛構夢的畫面"></div>
+        <label for="exploreMotifText" id="exploreMotifLabel">補充一個你看見的畫面（可略過）</label><input id="exploreMotifText" class="explore-field" maxlength="60" autocomplete="off" placeholder="例如：一束光、某個地方">
+        <h3 id="exploreFeelingLabel">此刻比較接近哪種感受？（可略過）</h3><div class="explore-chip-row" id="exploreFeelingChips" role="group" aria-labelledby="exploreFeelingLabel"></div>
+        <div class="explore-actions"><button type="button" id="exploreBackStart" class="explore-secondary">重新選擇</button><button type="button" id="exploreNext1" class="explore-primary">下一幕 · 我的聯想 ›</button></div>
+      </div>
+      <div class="explore-panel" id="exploreTwo" hidden>
+        <p class="explore-eyebrow" id="exploreTwoKicker">02 · OPEN ASSOCIATIONS</p><h2 id="exploreTwoTitle" tabindex="-1">我的聯想</h2><p id="exploreTwoHint">沒有標準答案。把想起的事寫下來，或只在心裡想想。</p>
+        <div class="explore-question"><span class="ex-q-no">01 · MEMORY</span><label for="exploreQ1" id="exploreQ1Label">如果你願意，這個場景讓你想到日常的什麼？</label><p id="exploreQ1Help">也可以回答不知道；這不是考試。</p><textarea id="exploreQ1" class="explore-field" maxlength="160" rows="2" placeholder="自由寫下你的聯想"></textarea></div>
+        <div class="explore-question"><span class="ex-q-no">02 · FEELING</span><label for="exploreQ2" id="exploreQ2Label">如果這個感受有一種顏色或聲音，會是什麼？</label><p id="exploreQ2Help">可以是很簡單的一個詞。</p><textarea id="exploreQ2" class="explore-field" maxlength="160" rows="2" placeholder="自由寫下你的感受"></textarea></div>
+        <button type="button" class="explore-secondary" id="exploreFillExample">看看虛構示例的聯想</button>
+        <div class="explore-actions"><button type="button" id="exploreBack1" class="explore-secondary">‹ 上一幕</button><button type="button" id="exploreNext2" class="explore-primary">下一幕 · 創作展櫃 ›</button></div>
+      </div>
+      <div class="explore-panel" id="exploreThree" hidden>
+        <p class="explore-eyebrow" id="exploreThreeKicker">03 · CREATIVE EXHIBIT</p><h2 id="exploreThreeTitle" tabindex="-1">創作展櫃</h2><p id="exploreThreeHint">用一句話或一小段故事，替這次探索留下自己的聲音。這是新的創作，不會覆寫原始夢境，也不是預測。</p>
+        <label for="exploreLine" id="exploreLineLabel">寫下你的創作（選填）</label><textarea id="exploreLine" class="explore-field" maxlength="180" rows="3" placeholder="如果這隻紙鶴能說話，它會說什麼？"></textarea>
+        <button type="button" id="exploreCreativeExample" class="explore-secondary explore-action-single">填入一則原創虛構示例</button>
+        <div class="explore-exhibit" aria-label="創作展櫃預覽"><div class="exhibit-kicker" id="exploreExhibitKicker">LUNA · MY DREAM EXHIBIT</div><div class="exhibit-line" id="exploreExhibitLine"></div><hr class="exhibit-divider"><div class="exhibit-index" id="exploreExhibitMotifLabel">我選的畫面與感受</div><div class="exhibit-value" id="exploreExhibitMotif"></div><div class="exhibit-index" id="exploreExhibitAssociationLabel">我的聯想</div><div class="exhibit-value" id="exploreExhibitAssociation"></div></div>
+        <div class="explore-complete" id="exploreCompleteNote" role="status" hidden>✦ 完成這次探索！這份展櫃只是此刻的練習，尚未存入圖書館。</div>
+        <div class="explore-actions" id="exploreFinishActions"><button type="button" id="exploreBack2" class="explore-secondary">‹ 上一幕</button><button type="button" id="exploreFinish" class="explore-primary">完成探索 ✦</button></div>
+        <div id="exploreAfterFinish" hidden><button type="button" class="explore-primary explore-action-single" id="exploreRecord">前往記錄自己的夢 ›</button><button type="button" class="explore-secondary explore-action-single" id="exploreReplay">再探索一次</button></div>
+      </div>
+    </div>
+    <div class="explore-panel"><p class="explore-eyebrow" id="exploreScienceLabel">研究與創作分開</p><p class="explore-note" id="exploreScience">夢可能發生在不同睡眠階段；科學尚未確定每種夢境畫面具有固定含義。以下為個人聯想和創作，不是心理評量或預測。<a href="https://health.clevelandclinic.org/dreams-and-dreaming" target="_blank" rel="noopener noreferrer">研究參考</a></p><p class="explore-note" id="explorePrivacy">內容不會自動儲存、分析上傳或分享；離開或重新整理會失去未另行記錄的內容。</p></div>
+  </div>
 </div>
 <div id="v-rec" class="view">
   <div class="pg-hd"><h2>✦ 記錄夢境</h2><p>把夢說出來，靈魂才能被聽見</p><div class="rec-date" id="rec-date"></div></div>
@@ -574,9 +692,9 @@ function openEmo(){document.getElementById('emo-ov').classList.add('show');}
 function closeEmo(){document.getElementById('emo-ov').classList.remove('show');}
 window.setEmo=setEmo;window.openEmo=openEmo;window.closeEmo=closeEmo;
 (function(){const d=new Date();const day=['日','一','二','三','四','五','六'][d.getDay()];const el=document.getElementById('rec-date');if(el)el.textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+day;})();
-const AV=['home','rec','res','lib','det','pa','col','rank','aff','chat','ambient'];
+const AV=['home','explore','rec','res','lib','det','pa','col','rank','aff','chat','ambient'];
 const TM={home:'tb-home',lib:'tb-lib',aff:'tb-aff',chat:'tb-chat'};
-function goTab(v){if(v==='lib'&&document.getElementById('v-res')?.classList.contains('on')){calendarDay=null;calendarMonth=new Date();}if(['home','lib','pa','col','rank'].includes(v))load();AV.forEach(id=>document.getElementById('v-'+id)?.classList.remove('on'));document.getElementById('v-'+v)?.classList.add('on');Object.entries(TM).forEach(([k,id])=>document.getElementById(id)?.classList.toggle('on',k===v));if(v==='home')renderRecent();if(v==='lib')renderLib(null);if(v==='pa')renderPA();if(v==='col')renderCol();if(v==='rank')renderRank();if(v==='aff')renderDeclTabs();if(v==='chat')initChat();if(v==='ambient'){}window.scrollTo(0,0);}
+function goTab(v){if(v!=='explore'&&document.getElementById('v-explore')?.classList.contains('on'))resetExploreRoom();if(v==='lib'&&document.getElementById('v-res')?.classList.contains('on')){calendarDay=null;calendarMonth=new Date();}if(['home','lib','pa','col','rank'].includes(v))load();AV.forEach(id=>document.getElementById('v-'+id)?.classList.remove('on'));document.getElementById('v-'+v)?.classList.add('on');Object.entries(TM).forEach(([k,id])=>document.getElementById(id)?.classList.toggle('on',k===v));if(v==='home')renderRecent();if(v==='lib')renderLib(null);if(v==='pa')renderPA();if(v==='col')renderCol();if(v==='rank')renderRank();if(v==='aff')renderDeclTabs();if(v==='chat')initChat();if(v==='ambient'){}window.scrollTo(0,0);}
 window.goTab=goTab;
 function findLuna(){goTab('home');setTimeout(function(){var i=document.getElementById('luna-input');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'});}},200);}window.findLuna=findLuna;
 
@@ -939,6 +1057,116 @@ window.saveApiKey=saveApiKey;
 
 // ── 語言切換 ──
 let currentLang = 'zh';
+
+const exploreEl=id=>document.getElementById(id);
+let exploreMode=null,exploreStep=0,exploreDone=false,exploreMotifs=new Set(),exploreFeeling=null;
+const exploreWords={
+ zh:{
+  entry:['NEW · LUNA DREAM STUDIO','Luna・夢境探索室','看見畫面、找到聯想，創作自己的夢之展櫃'],
+  steps:['夢裡看見','我的聯想','創作展櫃'],motifs:['月光','空月台','金色紙鶴'],feelings:['平靜','好奇','不安','驚訝','說不上來'],unset:'未填寫（可以略過）',title:'夢境探索室',
+  map:{
+   exploreHome:'← 返回首頁',exploreLocal:'✧ 本機練習 · 不上傳',exploreLead:'Luna 陪你走過三個小房間。先觀察，再聯想，最後把夢變成屬於自己的創作。',
+   exploreDemoLabel:'✦ 虛構示例 · 無需輸入自己的夢',exploreDemoTitle:'月台上的紙鶴',exploreDemoStoryLabel:'今日展品 · 原創虛構夢境',exploreDemoStory:'月光照著一座空無一人的車站。一隻金色紙鶴從我的手心飛向遠方。我沒有追上去，只站在月台上，看著它消失在星光裡。',
+   exploreDemoStart:'用這個虛構夢開始 ›',explorePersonalStart:'用自己的夢練習',exploreStartPrivacy:'不必登入、不會儲存；離開或重新整理會失去未另行記錄的內容。',
+   exploreOneHint:'先觀察眼前所見，再選擇感受。感受是你的選擇，不是夢文已經寫出的答案。',exploreStoryMiniLabel:'虛構夢的線索',exploreStoryMiniText:'月光、空月台、金色紙鶴。有哪個畫面最讓你想停留？',
+   exploreMotifLabel:'補充一個你看見的畫面（可略過）',exploreFeelingLabel:'此刻比較接近哪種感受？（可略過）',exploreBackStart:'重新選擇',exploreNext1:'下一幕 · 我的聯想 ›',
+   exploreTwoHint:'沒有標準答案。把想起的事寫下來，或只在心裡想想。',exploreQ1Label:'如果你願意，這個場景讓你想到日常的什麼？',exploreQ1Help:'也可以回答不知道；這不是考試。',
+   exploreQ2Label:'如果這個感受有一種顏色或聲音，會是什麼？',exploreQ2Help:'可以是很簡單的一個詞。',exploreFillExample:'填入空白欄位的虛構聯想示例',exploreBack1:'‹ 上一幕',exploreNext2:'下一幕 · 創作展櫃 ›',
+   exploreThreeHint:'用一句話或一小段故事，替這次探索留下自己的聲音。這是新的創作，不會覆寫原始夢境，也不是預測。',exploreLineLabel:'寫下你的創作（選填）',exploreCreativeExample:'填入一則原創虛構示例',
+   exploreExhibitMotifLabel:'我選的畫面與感受',exploreExhibitAssociationLabel:'我的聯想',exploreCompleteNote:'✦ 完成這次探索！這份展櫃只是此刻的練習，尚未存入圖書館。',
+   exploreBack2:'‹ 上一幕',exploreFinish:'完成探索 ✦',exploreRecord:'前往記錄自己的夢 ›',exploreReplay:'再探索一次',exploreScienceLabel:'研究與創作分開',
+   explorePrivacy:'內容不會自動儲存、分析上傳或分享；離開或重新整理會失去未另行記錄的內容。'
+  },
+  science:'夢可能發生在不同睡眠階段；科學尚未確定每種夢境畫面具有固定含義。以下為個人聯想和創作，不是心理評量或預測。',reference:'夢境意義參考',sleepReference:'睡眠研究 NIH',
+  demoMode:'✦ 虛構示例 · 觀察',personalMode:'✦ 自己的夢 · 只記下願意記得的部分',demoPlaceholder:'例如：月光下的影子',personalPlaceholder:'例如：一束光、某個地方',q1Placeholder:'自由寫下你的聯想',q2Placeholder:'自由寫下你的感受',lineDemo:'如果這隻紙鶴能說話，它會說什麼？',linePersonal:'如果這個畫面有一句台詞，會是什麼？',lineEmpty:'還沒寫下作品。也可以先留白。',exampleQ1:'虛構示例：想起從前在車站等待朋友。',exampleQ2:'虛構示例：像一層溫柔的金色光。',exampleLine:'金色紙鶴飛走了，我卻不急著追。月台上的風，替我留住片刻星光。'
+ },
+ en:{
+  entry:['NEW · LUNA DREAM STUDIO','Luna Dream Studio','Notice, connect and create your own dream exhibit'],
+  steps:['Notice','Associate','Create'],motifs:['Moonlight','Empty platform','Golden paper crane'],feelings:['Calm','Curious','Uneasy','Surprised','Not sure'],unset:'Not written (optional)',title:'Dream Studio',
+  map:{
+   exploreHome:'← Home',exploreLocal:'✧ On-device practice',exploreLead:'Walk through three small rooms with Luna: notice a scene, make your own associations, then create something of your own.',
+   exploreDemoLabel:'✦ FICTIONAL DEMO · No personal dream needed',exploreDemoTitle:'A paper crane on the platform',exploreDemoStoryLabel:'TODAY’S EXHIBIT · Original fictional dream',exploreDemoStory:'Moonlight covered an empty station. A golden paper crane flew from my hand toward the distance. I did not follow. I stood on the platform, watching it disappear into the stars.',
+   exploreDemoStart:'Explore this fictional dream ›',explorePersonalStart:'Practice with my own dream',exploreStartPrivacy:'No account or saving. Leaving or reloading will clear anything you have not recorded separately.',
+   exploreOneHint:'Notice the scene first, then choose a feeling. Your feeling is your own choice, not an answer already written into the dream.',exploreStoryMiniLabel:'CLUES IN THE FICTIONAL DREAM',exploreStoryMiniText:'Moonlight, an empty platform, a golden paper crane. Which scene catches your attention?',
+   exploreMotifLabel:'Add a scene you noticed (optional)',exploreFeelingLabel:'What feeling is closest? (optional)',exploreBackStart:'Choose again',exploreNext1:'Next · Associate ›',
+   exploreTwoHint:'No right answers. Write what comes to mind, or just think about it.',exploreQ1Label:'If you wish, what does this scene bring to mind in everyday life?',exploreQ1Help:'You can also say you do not know.',
+   exploreQ2Label:'If this feeling had a color or sound, what would it be?',exploreQ2Help:'A single word is enough.',exploreFillExample:'Fill empty fields with fictional examples',exploreBack1:'‹ Previous',exploreNext2:'Next · Create ›',
+   exploreThreeHint:'Give the exploration a voice in a line or small story. This is a new creation, not a change to your original dream or a prediction.',exploreLineLabel:'Write your creation (optional)',exploreCreativeExample:'Use an original fictional example',
+   exploreExhibitMotifLabel:'My images and feelings',exploreExhibitAssociationLabel:'My associations',exploreCompleteNote:'✦ Exploration complete! This is a temporary exhibit, not saved in the library.',
+   exploreBack2:'‹ Previous',exploreFinish:'Complete ✦',exploreRecord:'Record my own dream ›',exploreReplay:'Explore again',exploreScienceLabel:'RESEARCH AND CREATION',
+   explorePrivacy:'Entries are not automatically saved, sent for analysis or shared. Leaving or reloading clears anything not recorded separately.'
+  },
+  science:'Dreaming can occur in different sleep stages. Science has not established a fixed meaning for every dream image. This is personal reflection and creative writing, not a psychological assessment or prediction.',reference:'Dream meanings',sleepReference:'Sleep research (NIH)',
+  demoMode:'✦ FICTIONAL DEMO · NOTICE',personalMode:'✦ PERSONAL PRACTICE · Only what you wish to note',demoPlaceholder:'e.g. a shadow under moonlight',personalPlaceholder:'e.g. a light, a place',q1Placeholder:'Write your own association',q2Placeholder:'Write your own feeling',lineDemo:'If the paper crane could speak, what would it say?',linePersonal:'If this scene had a line of dialogue, what would it be?',lineEmpty:'No creation written yet. You can also leave it blank.',exampleQ1:'Fictional example: waiting for a friend at a station long ago.',exampleQ2:'Fictional example: a gentle golden light.',exampleLine:'The golden paper crane flew away, but I did not rush to follow. The wind on the platform kept a little starlight for me.'
+ }
+};
+function exploreLang(){return exploreWords[currentLang]||exploreWords.zh;}
+function renderExploreChips(){
+ const L=exploreLang(),motifWrap=exploreEl('exploreMotifChips'),feelingWrap=exploreEl('exploreFeelingChips');
+ motifWrap.replaceChildren();feelingWrap.replaceChildren();
+ motifWrap.hidden=exploreMode!=='demo';motifWrap.setAttribute('aria-label',currentLang==='en'?'Choose images':'選擇虛構夢的畫面');
+ if(exploreMode==='demo')L.motifs.forEach((word,i)=>{const button=document.createElement('button');button.type='button';button.className='explore-chip';button.textContent=word;button.dataset.exMotif=String(i);button.setAttribute('aria-pressed',String(exploreMotifs.has(i)));button.addEventListener('click',()=>{if(exploreMotifs.has(i))exploreMotifs.delete(i);else exploreMotifs.add(i);button.setAttribute('aria-pressed',String(exploreMotifs.has(i)));});motifWrap.append(button);});
+ L.feelings.forEach((word,i)=>{const button=document.createElement('button');button.type='button';button.className='explore-chip';button.textContent=word;button.dataset.exFeeling=String(i);button.setAttribute('aria-pressed',String(exploreFeeling===i));button.addEventListener('click',()=>{exploreFeeling=exploreFeeling===i?null:i;feelingWrap.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.exFeeling)===exploreFeeling)));});feelingWrap.append(button);});
+}
+function renderExploreLanguage(){
+ const L=exploreLang();
+ Object.entries(L.map).forEach(([id,text])=>{exploreEl(id).textContent=text;});
+ ['exploreEntryKicker','exploreEntryTitle','exploreEntryDesc'].forEach((id,i)=>exploreEl(id).textContent=L.entry[i]);
+ exploreEl('exploreTitle').textContent=L.title;
+ ['exploreStartStep1','exploreStartStep2','exploreStartStep3'].forEach((id,i)=>exploreEl(id).textContent=L.steps[i]);
+ ['exploreStep1Name','exploreStep2Name','exploreStep3Name','exploreOneTitle','exploreTwoTitle','exploreThreeTitle'].forEach((id,i)=>exploreEl(id).textContent=L.steps[i%3]);
+ exploreEl('exploreMode').textContent=exploreMode==='personal'?L.personalMode:L.demoMode;
+ exploreEl('exploreMotifText').placeholder=exploreMode==='personal'?L.personalPlaceholder:L.demoPlaceholder;
+ exploreEl('exploreQ1').placeholder=L.q1Placeholder;exploreEl('exploreQ2').placeholder=L.q2Placeholder;
+ exploreEl('exploreLine').placeholder=exploreMode==='personal'?L.linePersonal:L.lineDemo;
+ exploreEl('exploreStoryMini').hidden=exploreMode!=='demo';exploreEl('exploreFillExample').hidden=exploreMode!=='demo';exploreEl('exploreCreativeExample').hidden=exploreMode!=='demo';
+ const science=exploreEl('exploreScience'),link=document.createElement('a');link.href='https://health.clevelandclinic.org/dreams-and-dreaming';link.target='_blank';link.rel='noopener noreferrer';link.textContent=L.reference;const sleepLink=document.createElement('a');sleepLink.href='https://www.nichd.nih.gov/health/topics/sleep/conditioninfo/what-happens';sleepLink.target='_blank';sleepLink.rel='noopener noreferrer';sleepLink.textContent=L.sleepReference;science.replaceChildren(document.createTextNode(L.science+' '),link,document.createTextNode(' · '),sleepLink);
+ renderExploreChips();renderExploreExhibit();
+}
+function setExploreDone(done){
+ exploreDone=done;exploreEl('exploreCompleteNote').hidden=!done;exploreEl('exploreFinishActions').hidden=done;exploreEl('exploreAfterFinish').hidden=!done;
+}
+function renderExploreExhibit(){
+ const L=exploreLang(),motifs=exploreMode==='demo'?[...exploreMotifs].map(i=>L.motifs[i]):[];
+ const extra=exploreEl('exploreMotifText').value.trim();if(extra)motifs.push(extra);
+ if(exploreFeeling!==null)motifs.push(L.feelings[exploreFeeling]);
+ const q=[exploreEl('exploreQ1').value.trim(),exploreEl('exploreQ2').value.trim()].filter(Boolean);
+ exploreEl('exploreExhibitLine').textContent=exploreEl('exploreLine').value.trim()||L.lineEmpty;
+ exploreEl('exploreExhibitMotif').textContent=motifs.join(' · ')||L.unset;
+ exploreEl('exploreExhibitAssociation').textContent=q.join('\n')||L.unset;
+}
+function showExploreStep(step,focus=true){
+ exploreStep=step;exploreEl('v-explore').querySelector('.explore-hero').classList.toggle('is-journey',step!==0);exploreEl('exploreStartPanel').hidden=step!==0;exploreEl('exploreJourney').hidden=step===0;
+ ['exploreOne','exploreTwo','exploreThree'].forEach((id,i)=>exploreEl(id).hidden=step!==i+1);
+ exploreEl('exploreProgress').querySelectorAll('[data-ex-progress]').forEach(el=>{if(Number(el.dataset.exProgress)===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+ if(step===3)renderExploreExhibit();
+ if(focus){const heading=exploreEl(['exploreTitle','exploreOneTitle','exploreTwoTitle','exploreThreeTitle'][step]);heading.focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function resetExploreRoom(){
+ exploreMode=null;exploreMotifs.clear();exploreFeeling=null;
+ ['exploreMotifText','exploreQ1','exploreQ2','exploreLine'].forEach(id=>exploreEl(id).value='');
+ setExploreDone(false);renderExploreLanguage();showExploreStep(0,false);
+}
+function startExplore(mode){
+ resetExploreRoom();exploreMode=mode;renderExploreLanguage();showExploreStep(1);
+}
+exploreEl('openExplore').addEventListener('click',()=>{resetExploreRoom();goTab('explore');showExploreStep(0);});
+exploreEl('exploreHome').addEventListener('click',()=>{goTab('home');exploreEl('openExplore').focus();});
+exploreEl('exploreDemoStart').addEventListener('click',()=>startExplore('demo'));
+exploreEl('explorePersonalStart').addEventListener('click',()=>startExplore('personal'));
+exploreEl('exploreBackStart').addEventListener('click',()=>{resetExploreRoom();showExploreStep(0);});
+exploreEl('exploreNext1').addEventListener('click',()=>showExploreStep(2));
+exploreEl('exploreBack1').addEventListener('click',()=>showExploreStep(1));
+exploreEl('exploreNext2').addEventListener('click',()=>{setExploreDone(false);showExploreStep(3);});
+exploreEl('exploreBack2').addEventListener('click',()=>showExploreStep(2));
+exploreEl('exploreFillExample').addEventListener('click',()=>{if(exploreMode!=='demo')return;const L=exploreLang();if(!exploreEl('exploreQ1').value.trim())exploreEl('exploreQ1').value=L.exampleQ1;if(!exploreEl('exploreQ2').value.trim())exploreEl('exploreQ2').value=L.exampleQ2;});
+exploreEl('exploreCreativeExample').addEventListener('click',()=>{if(exploreMode==='demo'&&!exploreEl('exploreLine').value.trim()){exploreEl('exploreLine').value=exploreLang().exampleLine;setExploreDone(false);renderExploreExhibit();}});
+exploreEl('exploreLine').addEventListener('input',()=>{setExploreDone(false);renderExploreExhibit();});
+exploreEl('exploreFinish').addEventListener('click',()=>{renderExploreExhibit();setExploreDone(true);exploreEl('exploreRecord').focus();});
+exploreEl('exploreReplay').addEventListener('click',()=>{resetExploreRoom();showExploreStep(0);});
+exploreEl('exploreRecord').addEventListener('click',()=>goTab('rec'));
+renderExploreLanguage();
+
 const LANG = {
   zh: {
     heroTitle: '夢境圖書館',
@@ -1046,6 +1274,7 @@ function toggleLang() {
 }
 
 window.applyLang = function applyLang() {
+  renderExploreLanguage();
   const L = LANG[currentLang];
   const isEN = currentLang === 'en';
   
