@@ -330,6 +330,60 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 #v-explore h1:focus,#v-explore h2:focus{outline:none}
 #v-explore [hidden]{display:none!important}
 @media(max-width:380px){.explore-shell{margin:0 10px}.explore-panel{padding:14px}.explore-hero-copy{padding:15px}.explore-title{font-size:1.32rem}.explore-flow{gap:4px}}
+/* Luna's private archive: a celestial shelf, real counts, and combined local filters. */
+#v-lib{padding-bottom:38px}
+.shelf-head{margin:15px 14px 12px;position:relative;overflow:hidden;border:1px solid rgba(227,193,128,.45);border-radius:22px;background:radial-gradient(ellipse at 90% 0,#8059a956,transparent 62%),linear-gradient(145deg,#2c204d,#1a1132);box-shadow:0 9px 24px rgba(10,6,27,.42)}
+.shelf-head-top{min-height:112px;padding:17px 116px 9px 16px;position:relative}
+.shelf-head-art{position:absolute;right:1px;top:0;width:118px;height:112px;pointer-events:none}
+.shelf-kicker{font-size:.62rem;color:#e2c384;letter-spacing:.13em;line-height:1.5;margin:0 0 6px}
+.shelf-title{font-size:1.42rem;line-height:1.3;margin:0;color:#f8e9c6;letter-spacing:.035em}
+.shelf-sub{font-size:.73rem;line-height:1.6;color:#e0d3ec;margin:5px 0}
+.shelf-metrics{margin:0 12px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.shelf-metric{min-width:0;text-align:center;padding:9px 3px;background:#201534;border:1px solid #a98bdf35;border-radius:12px}
+.shelf-metric strong{display:block;color:#f3d59c;font-size:1.32rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.shelf-metric span{display:block;color:#ddcde9;font-size:.67rem;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
+.shelf-tools{margin:0 14px 11px;border:1px solid #b497e052;border-radius:19px;padding:13px;background:linear-gradient(145deg,#261b40,#1c1432)}
+.shelf-tools label{display:block;font-size:.73rem;color:#e4c68b;margin-bottom:6px;line-height:1.45}
+.shelf-search-row{display:flex;align-items:center;gap:6px;border:1px solid #baa2e068;background:#171025;border-radius:13px;padding:0 3px 0 11px}
+.shelf-search-icon{flex:none;color:#e2c68b;font-size:1rem}
+#shelfSearch{flex:1;min-width:0;width:100%;min-height:45px;padding:8px 0;border:0;background:transparent;color:#f4ecff;font:inherit;font-size:16px;outline-offset:1px}
+ .shelf-search-row:focus-within{outline:2px solid #f0d49a;outline-offset:2px}
+#shelfSearch:focus-visible{outline:none!important}
+#shelfSearch::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+#shelfSearch::placeholder{font-size:.76rem;color:#bba9d3}
+.shelf-clear-search{flex:none;min-width:44px;min-height:44px;border:0;background:transparent;color:#e0cff1;font:inherit;cursor:pointer;border-radius:10px}
+.shelf-clear-search:disabled{opacity:.35;cursor:default}
+.shelf-filter-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:10px}
+.shelf-select{box-sizing:border-box;width:100%;min-height:44px;min-width:0;padding:8px 30px 8px 11px;border:1px solid #b496dc55;border-radius:12px;background:#281b43;color:#f0e5fc;font:inherit;font-size:16px}
+.shelf-clear-all{min-height:44px;padding:6px 11px;border:1px solid #c5a96b80;border-radius:12px;background:rgba(193,151,86,.1);color:#f0d7a6;font:inherit;font-size:.72rem;cursor:pointer;white-space:nowrap}
+.shelf-clear-all:disabled{opacity:.42;cursor:default}
+.shelf-privacy{font-size:.66rem;line-height:1.45;color:#c5b4d8;margin:8px 0 0}
+.shelf-calendar-toggle{box-sizing:border-box;width:calc(100% - 28px);display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 13px;margin:0 14px 11px;border:1px solid #d0b37c68;border-radius:16px;background:linear-gradient(110deg,#37274e,#211630);color:#f3e2b9;font:inherit;text-align:left;cursor:pointer}
+.shelf-cal-icon{flex:none;color:#e5c98a;font-size:1.16rem}.shelf-cal-copy{min-width:0;flex:1}.shelf-cal-copy strong{display:block;font-size:.84rem;line-height:1.35}.shelf-cal-copy small{display:block;font-size:.68rem;color:#d4c2e8;line-height:1.45;margin-top:3px;overflow-wrap:anywhere}.shelf-cal-arrow{flex:none;font-size:1.15rem;color:#e0c58d;transition:transform .18s}.shelf-calendar-toggle[aria-expanded="true"] .shelf-cal-arrow{transform:rotate(90deg)}
+#v-lib .dream-calendar{margin-top:0;margin-bottom:12px}
+.shelf-cal-month{margin:8px 0 0;width:100%;min-height:44px;box-sizing:border-box;border:1px solid #bd9ce45b;border-radius:12px;background:#34244a;color:#ead8fa;font:inherit;font-size:.74rem;cursor:pointer}
+.shelf-cal-month[aria-pressed="true"]{border-color:#dfbe80;background:#62467f;color:#fff0cc}
+.shelf-results-head{margin:15px 16px 9px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.shelf-results-head h3{margin:0;font-size:1rem;color:#f3e3bf;line-height:1.4}
+.shelf-results-count{font-size:.72rem;color:#e3c78b;flex:none}
+.shelf-context{margin:0 16px 11px;color:#c9badf;font-size:.72rem;line-height:1.5;overflow-wrap:anywhere}
+#v-lib .lib-item{display:block;background:linear-gradient(135deg,#2c204a,#201632 75%);border-color:#af91df50;border-left:4px solid #b295e6;padding:14px 37px 14px 15px;border-radius:17px}
+#v-lib .li-top{align-items:flex-start;gap:9px}
+#v-lib .li-title{color:#f0e2ff;font-size:.95rem;line-height:1.35;font-weight:650}
+#v-lib .li-date{color:#cbb9e0;font-size:.68rem}
+#v-lib .li-text{color:#e0d3f0;font-size:.79rem;line-height:1.65}
+#v-lib .li-tag{color:#d9c6ed;background:#221833;font-size:.63rem;border-color:#a68bd162}
+.shelf-row-mood{display:inline-flex;align-items:center;gap:4px;margin-bottom:7px;font-size:.67rem;color:#e4c991}
+.shelf-row-mood:before{content:"✧";font-size:.82rem}
+.shelf-empty{margin:0 14px 12px;padding:18px 17px 19px;text-align:center;border:1px solid #b69ae044;border-radius:20px;background:linear-gradient(155deg,#271c41,#1a132e)}
+.shelf-empty-art{width:104px;height:84px;display:block;margin:0 auto 7px}
+.shelf-empty-title{font-size:1.05rem;color:#f4e5c2;line-height:1.4;margin:0 0 6px}
+.shelf-empty-text{color:#dbcee9;font-size:.8rem;line-height:1.65;margin:0 0 12px}
+.shelf-empty-action{min-height:44px;padding:9px 14px;width:100%;border:1px solid #e1bd85;border-radius:13px;background:linear-gradient(130deg,#6c4b91,#4c2e6c);color:#fff0d6;font:inherit;font-size:.81rem;font-weight:600;cursor:pointer}
+#v-lib button:focus-visible,#shelfSearch:focus-visible,#shelfEmotion:focus-visible{outline:2px solid #f0d49a;outline-offset:2px}
+#v-lib [hidden]{display:none!important}
+@media(max-width:389px){.shelf-head,.shelf-tools{margin-left:10px;margin-right:10px}.shelf-calendar-toggle{margin-left:10px;margin-right:10px;width:calc(100% - 20px)}.shelf-title{font-size:1.23rem}.shelf-head-top{padding-right:96px}.shelf-head-art{width:96px}}
+@media(prefers-reduced-motion:reduce){.shelf-cal-arrow{transition:none}}
 </style>
 <link rel="stylesheet" href="dream-luxury-v3.css?v=20260925-0742">
 <link rel="stylesheet" href="dream-reference-v1.css?v=20260927-6">
@@ -550,16 +604,32 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
   <div class="action-row"><button class="btn-ghost" onclick="goTab('rec')">再記錄一個 ✦</button><button class="btn-ghost" onclick="goTab('lib')">看圖書館 ◈</button></div>
 </div>
 <div id="v-lib" class="view">
-  <div class="pg-hd"><h2>📚 夢境圖書館</h2><p>你封存的每一個夢</p></div>
-  <section class="dream-calendar" id="dreamCalendar" aria-labelledby="calKicker">
+  <div class="shelf-head">
+    <div class="shelf-head-top"><svg class="shelf-head-art" viewBox="0 0 140 126" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shWindow" x2="0" y2="1"><stop stop-color="#634c92"/><stop offset="1" stop-color="#261c44"/></linearGradient></defs><g transform="translate(32 5)"><path d="M15 84V36A35 35 0 0 1 85 36V84" fill="url(#shWindow)" stroke="#d0b580" stroke-width="1.2"/><path d="M50 2V84M15 49H85" stroke="#ccab80" opacity=".6"/><circle cx="65" cy="28" r="12" fill="#e8c991"/><circle cx="60" cy="24" r="11" fill="#4a356d"/><g fill="#f4d8a3"><circle cx="29" cy="24" r="1.4"/><circle cx="35" cy="43" r="1"/><circle cx="73" cy="55" r="1.4"/><circle cx="25" cy="62" r="1"/></g><path d="M0 91H100" stroke="#dec18d" stroke-width="2"/><g stroke="#e7c58a" stroke-width=".8"><rect x="3" y="67" width="12" height="24" rx="2" fill="#8463ab"/><rect x="16" y="59" width="13" height="32" rx="2" fill="#594476"/><rect x="31" y="70" width="9" height="21" rx="2" fill="#a37b80"/><rect x="43" y="61" width="14" height="30" rx="2" fill="#72549c"/><rect x="60" y="73" width="12" height="18" rx="2" fill="#b38b71"/><path d="M77 62l12-3 9 31H85z" fill="#6a508b"/></g><path d="M16 66h13M43 70h14M3 74h12M60 79h12" stroke="#e7c58a" opacity=".65"/></g><g stroke="#e8ce9a" opacity=".8"><path d="M12 17v12m-6-6h12M131 34v10m-5-5h10"/><circle cx="21" cy="75" r="1.3" fill="#e8ce9a"/></g></svg><p class="shelf-kicker">LUNA · PRIVATE ARCHIVE</p><h2 class="shelf-title" id="shelfTitle">星夜藏書閣</h2><p class="shelf-sub" id="shelfSubtitle">循著字句與日期，找回你曾收藏的夢。</p></div>
+    <div class="shelf-metrics"><div class="shelf-metric"><strong id="shelfTotal">0</strong><span id="shelfTotalLabel">全館收藏</span></div><div class="shelf-metric"><strong id="shelfMonth">0</strong><span id="shelfMonthLabel">本月收藏</span></div><div class="shelf-metric"><strong id="shelfDays">0</strong><span id="shelfDaysLabel">有紀錄日數</span></div></div>
+  </div>
+  <div id="shelfFirstSlot"></div>
+  <section class="shelf-tools" aria-labelledby="shelfSearchLabel">
+    <label for="shelfSearch" id="shelfSearchLabel">查找收藏</label>
+    <div class="shelf-search-row"><span class="shelf-search-icon" aria-hidden="true">⌕</span><input id="shelfSearch" type="search" maxlength="120" autocomplete="off" spellcheck="false" placeholder="夢名、夢境片段或標籤"><button type="button" class="shelf-clear-search" id="shelfClearSearch" aria-label="清除關鍵字">✕</button></div>
+    <div class="shelf-filter-row"><div><label for="shelfEmotion" id="shelfEmotionLabel">情緒篩選</label><select id="shelfEmotion" class="shelf-select"><option value="">所有情緒</option></select></div><button type="button" id="shelfClearAll" class="shelf-clear-all">清除全部篩選</button></div>
+    <p class="shelf-privacy" id="shelfHint">不必記得全部。只要想得起一個字、一個場景，就可以試著找找。</p><p class="shelf-privacy" id="shelfPrivacy">✧ 只查找這台裝置的現有收藏，搜尋條件不儲存、不上傳。</p>
+  </section>
+  <button class="shelf-calendar-toggle" type="button" id="shelfCalendarToggle" aria-expanded="false" aria-controls="dreamCalendar"><span class="shelf-cal-icon" aria-hidden="true">☾</span><span class="shelf-cal-copy"><strong id="shelfCalendarName">Luna 月之夢曆</strong><small id="shelfCalendarContext">依收藏日期篩選</small></span><span class="shelf-cal-arrow" aria-hidden="true">›</span></button>
+
+  <section class="dream-calendar" id="dreamCalendar" aria-labelledby="calKicker" hidden>
     <h3 class="cal-kicker" id="calKicker">✦ Luna 月之夢曆 ✦</h3>
     <div class="cal-nav"><button id="calPrev" type="button" aria-label="上個月">‹</button><div class="cal-month" id="calMonth"></div><button id="calNext" type="button" aria-label="下個月">›</button></div>
     <p class="cal-summary" id="calSummary"></p>
     <div class="cal-week" id="calWeek"></div>
     <div class="cal-grid" id="calGrid"></div>
-    <div class="cal-foot"><div class="cal-filter-label" id="calFilter" role="status" aria-live="polite"></div><button class="cal-all" type="button" id="calAll" aria-pressed="true">全部夢境</button></div>
+    <div class="cal-foot"><div class="cal-filter-label" id="calFilter" role="status" aria-live="polite"></div><button class="cal-all" type="button" id="calAll" aria-pressed="true">不限日期</button></div><button class="shelf-cal-month" type="button" id="calMonthOnly" aria-pressed="false">只看此月</button>
   </section>
-  <div id="libContent"></div><div id="lib-empty" class="lib-empty" style="display:none">🌙<br>還沒有封存的夢</div>
+  <div class="shelf-results-head" id="shelfResultsHead"><h3 id="shelfResultsTitle">全部藏書</h3><span class="shelf-results-count" id="shelfResultCount" role="status" aria-live="polite">符合 0 則</span></div>
+  <p class="shelf-context" id="shelfContext">不限日期 · 所有情緒</p>
+  <div id="libContent"></div>
+  <div id="shelfEmptySlot"><div id="lib-empty" class="shelf-empty" hidden><svg class="shelf-empty-art" viewBox="0 0 120 92" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shPages" x2="0" y2="1"><stop stop-color="#edd6a1"/><stop offset="1" stop-color="#a781c4"/></linearGradient></defs><g id="shelfEmptyBook"><path d="M12 37Q38 26 60 42Q82 26 108 37V77Q82 67 60 83Q38 67 12 77Z" fill="#6b4d8f" stroke="#d7bd8a" stroke-width="1.2"/><path d="M19 35Q40 28 60 43Q80 28 101 35V72Q80 65 60 80Q40 65 19 72Z" fill="url(#shPages)" stroke="#e7cf9b"/><path d="M60 43V80M27 44Q42 43 52 50M27 53Q42 52 52 59M68 50Q80 43 93 44M68 59Q80 52 93 53" stroke="#624879" fill="none"/><path d="M60 8A12 12 0 1 0 72 24A11 11 0 0 1 60 8" fill="#e9ca8f"/><g stroke="#e9ca8f"><path d="M30 10v10m-5-5h10M89 15v12m-6-6h12"/><circle cx="44" cy="26" r="1" fill="#e9ca8f"/><circle cx="78" cy="5" r="1" fill="#e9ca8f"/></g></g><g id="shelfEmptySearch" hidden><circle cx="48" cy="41" r="25" fill="#59407e" stroke="#e0c28a" stroke-width="3"/><circle cx="48" cy="41" r="17" fill="#35264c" stroke="#987abc"/><path d="M66 59L91 84" stroke="#e1c38c" stroke-width="7" stroke-linecap="round"/><path d="M48 26v12m-6-6h12M90 15v10m-5-5h10" stroke="#e7c990"/></g></svg><h3 class="shelf-empty-title" id="shelfEmptyTitle"></h3><p class="shelf-empty-text" id="shelfEmptyText"></p><button class="shelf-empty-action" type="button" id="shelfEmptyAction"></button></div></div>
+
 </div>
 <div id="v-det" class="view"><button class="back-btn" id="detBack" onclick="returnToDreamArchive()">← 返回圖書館</button><div id="detContent"></div></div>
 <div id="v-pa" class="view"><div class="pg-hd"><h2>🧠 人格分析</h2><p>你的夢境透露的靈魂特質</p></div><div id="paContent"></div></div>
@@ -694,7 +764,7 @@ window.setEmo=setEmo;window.openEmo=openEmo;window.closeEmo=closeEmo;
 (function(){const d=new Date();const day=['日','一','二','三','四','五','六'][d.getDay()];const el=document.getElementById('rec-date');if(el)el.textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+day;})();
 const AV=['home','explore','rec','res','lib','det','pa','col','rank','aff','chat','ambient'];
 const TM={home:'tb-home',lib:'tb-lib',aff:'tb-aff',chat:'tb-chat'};
-function goTab(v){if(v!=='explore'&&document.getElementById('v-explore')?.classList.contains('on'))resetExploreRoom();if(v==='lib'&&document.getElementById('v-res')?.classList.contains('on')){calendarDay=null;calendarMonth=new Date();}if(['home','lib','pa','col','rank'].includes(v))load();AV.forEach(id=>document.getElementById('v-'+id)?.classList.remove('on'));document.getElementById('v-'+v)?.classList.add('on');Object.entries(TM).forEach(([k,id])=>document.getElementById(id)?.classList.toggle('on',k===v));if(v==='home')renderRecent();if(v==='lib')renderLib(null);if(v==='pa')renderPA();if(v==='col')renderCol();if(v==='rank')renderRank();if(v==='aff')renderDeclTabs();if(v==='chat')initChat();if(v==='ambient'){}window.scrollTo(0,0);}
+function goTab(v){if(v!=='explore'&&document.getElementById('v-explore')?.classList.contains('on'))resetExploreRoom();if(v==='lib'&&document.getElementById('v-res')?.classList.contains('on'))resetShelfFilters();if(v==='lib')archiveReadOk=load();else if(['home','pa','col','rank'].includes(v))load();AV.forEach(id=>document.getElementById('v-'+id)?.classList.remove('on'));document.getElementById('v-'+v)?.classList.add('on');Object.entries(TM).forEach(([k,id])=>document.getElementById(id)?.classList.toggle('on',k===v));if(v==='home')renderRecent();if(v==='lib')renderLib(null);if(v==='pa')renderPA();if(v==='col')renderCol();if(v==='rank')renderRank();if(v==='aff')renderDeclTabs();if(v==='chat')initChat();if(v==='ambient'){}window.scrollTo(0,0);}
 window.goTab=goTab;
 function findLuna(){goTab('home');setTimeout(function(){var i=document.getElementById('luna-input');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'});}},200);}window.findLuna=findLuna;
 
@@ -867,9 +937,55 @@ function bindDreamShare(container,d){
 }
 function renderRecent(){const list=dreams.slice(0,3);const el=document.getElementById('recent-list');const empty=document.getElementById('recent-empty');if(!list.length){el.innerHTML='';empty.style.display='block';return;}empty.style.display='none';el.innerHTML=list.map(d=>'<div class="ri" onclick="openDetail(\''+d.id+'\')"><div class="ri-top"><div class="ri-title">'+d.title+'</div><div class="ri-date">'+fmtDate(d.createdAt)+'</div></div><div class="ri-text">'+d.input+'</div></div>').join('');}
 // Calendar uses exactly the same local day key as the existing archive display.
-let calendarMonth=new Date(),calendarDay=null;
+let calendarMonth=new Date(),calendarDay=null,archiveMonthOnly=false,archiveQuery='',archiveEmotion='',archiveCalendarOpen=false,archiveReadOk=true,archiveEmptyMode='first',archiveReturnScroll=0;
 function calendarKey(date){return fmtDate(date);}
 function calendarCopy(){return currentLang==='en'?{title:'✦ Luna Dream Calendar ✦',prev:'Previous month',next:'Next month',all:'All dreams',week:['Su','Mo','Tu','We','Th','Fr','Sa'],summary:n=>n+' saved this month · local dates',filter:(d,n)=>d+' · '+n+' records',total:n=>'All saved dreams · '+n,day:(d,n)=>d+', '+n+' saved dreams',empty:'No records on this date'}:{title:'✦ Luna 月之夢曆 ✦',prev:'上個月',next:'下個月',all:'全部夢境',week:['日','一','二','三','四','五','六'],summary:n=>'本月收藏 '+n+' 則 · 依收藏日期',filter:(d,n)=>d+' · '+n+' 則紀錄',total:n=>'全部收藏 · '+n+' 則',day:(d,n)=>d+'，'+n+' 則紀錄',empty:'這一天還沒有夢境紀錄'};}
+function shelfText(){return currentLang==='en'?{title:'Starlight Archive',subtitle:'Find the dreams you saved, by words and dates.',total:'All collections',month:'This month',days:'Days with entries',search:'Find a saved dream',placeholder:'Title, dream fragment or tag',clearSearch:'Clear keyword',emotion:'Emotion filter',allEmotion:'All emotions',clear:'Clear all filters',privacy:'Search only uses saved entries on this device. Query is not stored or uploaded. Clearing browser data may remove entries.',hint:'You need not remember everything. One word or one scene is enough to start looking.',calendar:'Luna Dream Calendar',allDates:'Any date',monthOnly:'This month only',selected:d=>'Date: '+d,browse:m=>'Browse '+m,calendarMonth:m=>'Month: '+m,calendarTotal:n=>n+' saved entries in this month',all:'All volumes',results:'Matching volumes',count:n=>n+' match'+(n===1?'':'es'),query:'Keyword active',noQuery:'No keyword',firstTitle:'Your first dream is welcome here',firstText:'No need to remember a dream. Come back whenever you wish to save a fragment.',firstAction:'Record a dream',dateTitle:'No saved entry on this date',dateText:'You can explore other dates or return to all collections.',monthTitle:'No saved entry in this month',monthText:'You can explore another month or return to all collections.',noMatchTitle:'No matching collection',noMatchText:'Try another keyword or remove a date filter.',clearAction:'Return to all collections',readTitle:'Unable to read your collection',readText:'The device collection could not be read. Existing entries are unchanged; please try again.',retry:'Read collection again',unknown:'Read incomplete',moodMap:{'平靜':'Calm','喜悅':'Joy','焦慮':'Anxious','恐懼':'Fear','悲傷':'Sad','迷茫':'Confused','溫暖':'Warm','興奮':'Excited'}}:{title:'星夜藏書閣',subtitle:'循著字句與日期，找回你曾收藏的夢。',total:'全館收藏',month:'本月收藏',days:'有收藏日數',search:'查找收藏',placeholder:'夢名、夢境片段或標籤',clearSearch:'清除關鍵字',emotion:'情緒篩選',allEmotion:'所有情緒',clear:'清除全部篩選',privacy:'只查找這台裝置的收藏，不儲存或上傳搜尋條件。清除瀏覽器資料可能失去收藏。',hint:'不必記得全部。只要想得起一個字、一個場景，就可以試著找找。',calendar:'Luna 月之夢曆',allDates:'不限日期',monthOnly:'只看此月',selected:d=>'日期：'+d,browse:m=>'瀏覽 '+m,calendarMonth:m=>'月份：'+m,calendarTotal:n=>'此月收藏 '+n+' 則',all:'全部藏書',results:'符合的藏書',count:n=>'符合 '+n+' 則',query:'關鍵字已啟用',noQuery:'不限關鍵字',firstTitle:'藏書閣正等待第一則夢',firstText:'沒有記得夢也沒關係，想留下片段時再來就好。',firstAction:'開始記錄夢境',dateTitle:'這個日期還沒有收藏',dateText:'你仍可以翻閱其他日期，或回到全部收藏。',monthTitle:'這個月份還沒有收藏',monthText:'你仍可以翻閱其他月份，或回到全部收藏。',noMatchTitle:'沒有找到符合條件的收藏',noMatchText:'試著換個關鍵字，或移除日期篩選。',clearAction:'回到全部收藏',readTitle:'暫時無法讀取藏書',readText:'這台裝置的收藏未能讀取，沒有覆寫原有資料，請稍後重試。',retry:'重新讀取收藏',unknown:'讀取未完成',moodMap:{}};}
+function shelfNorm(value){return String(value??'').normalize('NFKC').toLocaleLowerCase().trim();}
+function shelfMonthKey(value){const d=new Date(value);return Number.isFinite(d.getTime())?d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0'):'';}
+function shelfMonthLabel(value){return currentLang==='en'?value.toLocaleString('en',{month:'long',year:'numeric'}):value.getFullYear()+' 年 '+(value.getMonth()+1)+' 月';}
+function shelfMood(value,L){return L.moodMap[value]||String(value||'');}
+function shelfHasFilters(){return !!(shelfNorm(archiveQuery)||archiveEmotion||calendarDay||archiveMonthOnly);}
+function shelfDateMatch(d){return calendarDay?calendarKey(d.createdAt)===calendarDay:archiveMonthOnly?shelfMonthKey(d.createdAt)===shelfMonthKey(calendarMonth):true;}
+function shelfKeywordMatch(d){const words=shelfNorm(archiveQuery).split(/\s+/).filter(Boolean);const haystack=shelfNorm([d.title,d.input,...d.tags.map(t=>'#'+String(t))].join('\n'));return words.every(w=>haystack.includes(w));}
+function resetShelfFilters(){archiveQuery='';archiveEmotion='';calendarDay=null;archiveMonthOnly=false;calendarMonth=new Date();archiveCalendarOpen=false;document.getElementById('shelfSearch').value='';document.getElementById('shelfEmotion').value='';}
+function refreshShelf(){archiveReadOk=load();renderLib(null);}
+function renderShelfFilterUI(list){
+ const L=shelfText(),all=archiveReadOk?dreams:[],nowMonth=shelfMonthKey(new Date());
+ const labels={shelfTitle:L.title,shelfSubtitle:L.subtitle,shelfTotalLabel:L.total,shelfMonthLabel:L.month,shelfDaysLabel:L.days,shelfSearchLabel:L.search,shelfEmotionLabel:L.emotion,shelfClearAll:L.clear,shelfHint:L.hint,shelfPrivacy:'✧ '+L.privacy,shelfCalendarName:L.calendar};
+ Object.entries(labels).forEach(([id,t])=>document.getElementById(id).textContent=t);
+ const metrics={shelfTotal:all.length,shelfMonth:all.filter(d=>shelfMonthKey(d.createdAt)===nowMonth).length,shelfDays:new Set(all.filter(d=>shelfMonthKey(d.createdAt)).map(d=>calendarKey(d.createdAt))).size};
+ Object.entries(metrics).forEach(([id,n])=>document.getElementById(id).textContent=archiveReadOk?String(n):'—');
+ const search=document.getElementById('shelfSearch'),clearSearch=document.getElementById('shelfClearSearch'),emotion=document.getElementById('shelfEmotion'),clear=document.getElementById('shelfClearAll'),toggle=document.getElementById('shelfCalendarToggle');
+ search.placeholder=L.placeholder;search.disabled=!archiveReadOk;clearSearch.setAttribute('aria-label',L.clearSearch);clearSearch.disabled=!archiveReadOk||!archiveQuery;
+ const moods=[...new Set(all.map(d=>String(d.emotion||'')).filter(Boolean))];if(archiveEmotion&&!moods.includes(archiveEmotion))moods.push(archiveEmotion);
+ const expected=['',...moods],actual=[...emotion.options].map(o=>o.value);
+ if(expected.length!==actual.length||expected.some((v,i)=>actual[i]!==v)||emotion.options[0]?.textContent!==L.allEmotion){
+   emotion.replaceChildren(...expected.map(v=>{const o=document.createElement('option');o.value=v;o.textContent=v?shelfMood(v,L):L.allEmotion;return o;}));
+ }else [...emotion.options].forEach(o=>{o.textContent=o.value?shelfMood(o.value,L):L.allEmotion;});
+ emotion.value=archiveEmotion;emotion.disabled=!archiveReadOk;clear.disabled=!archiveReadOk||!shelfHasFilters();toggle.disabled=!archiveReadOk;
+ toggle.setAttribute('aria-expanded',String(archiveReadOk&&archiveCalendarOpen));document.getElementById('dreamCalendar').hidden=!archiveReadOk||!archiveCalendarOpen;
+ const monthName=shelfMonthLabel(calendarMonth),dateContext=calendarDay?L.selected(calendarDay):archiveMonthOnly?L.calendarMonth(monthName):L.allDates;
+ const monthCount=all.filter(d=>shelfMonthKey(d.createdAt)===shelfMonthKey(calendarMonth)).length;
+ document.getElementById('shelfCalendarContext').textContent=archiveReadOk?L.browse(monthName)+' · '+L.calendarTotal(monthCount)+' · '+dateContext:L.unknown;
+ document.getElementById('shelfResultsHead').hidden=!archiveReadOk||!all.length;document.getElementById('shelfContext').hidden=!archiveReadOk||!all.length;document.getElementById('shelfResultsTitle').textContent=shelfHasFilters()?L.results:L.all;
+ document.getElementById('shelfResultCount').textContent=archiveReadOk?L.count(list.length):L.unknown;
+ document.getElementById('shelfContext').textContent=archiveReadOk?[dateContext,archiveEmotion?shelfMood(archiveEmotion,L):L.allEmotion,shelfNorm(archiveQuery)?L.query:L.noQuery].join(' · '):L.readText;
+}
+function renderShelfEmpty(mode){
+ const L=shelfText(),empty=document.getElementById('lib-empty');archiveEmptyMode=mode;
+ document.getElementById(mode==='first'||mode==='read'?'shelfFirstSlot':'shelfEmptySlot').append(empty);empty.hidden=false;document.getElementById('shelfEmptyBook').toggleAttribute('hidden',mode!=='first');document.getElementById('shelfEmptySearch').toggleAttribute('hidden',mode==='first');
+ const title={first:L.firstTitle,date:L.dateTitle,month:L.monthTitle,nomatch:L.noMatchTitle,read:L.readTitle}[mode],detail={first:L.firstText,date:L.dateText,month:L.monthText,nomatch:L.noMatchText,read:L.readText}[mode];
+ document.getElementById('shelfEmptyTitle').textContent=title;document.getElementById('shelfEmptyText').textContent=detail;
+ document.getElementById('shelfEmptyAction').textContent=mode==='first'?L.firstAction:mode==='read'?L.retry:L.clearAction;
+}
+document.getElementById('shelfSearch').addEventListener('input',e=>{archiveQuery=e.target.value;refreshShelf();});
+document.getElementById('shelfClearSearch').addEventListener('click',()=>{archiveQuery='';document.getElementById('shelfSearch').value='';refreshShelf();document.getElementById('shelfSearch').focus();});
+document.getElementById('shelfEmotion').addEventListener('change',e=>{archiveEmotion=e.target.value;refreshShelf();});
+document.getElementById('shelfClearAll').addEventListener('click',()=>{resetShelfFilters();refreshShelf();document.getElementById('shelfSearch').focus();});
+document.getElementById('shelfCalendarToggle').addEventListener('click',()=>{archiveCalendarOpen=!archiveCalendarOpen;refreshShelf();});
+document.getElementById('shelfEmptyAction').addEventListener('click',()=>{if(archiveEmptyMode==='first'){goTab('rec');return;}if(archiveEmptyMode==='read'){refreshShelf();return;}resetShelfFilters();refreshShelf();document.getElementById('shelfSearch').focus();});
+window.addEventListener('storage',e=>{if((e.key===SK||e.key===null)&&document.getElementById('v-lib').classList.contains('on')){const id=document.activeElement?.dataset?.dreamId;refreshShelf();if(id){const row=[...document.querySelectorAll('#libContent button.lib-item')].find(b=>b.dataset.dreamId===id);(row||document.getElementById('shelfSearch')).focus({preventScroll:true});}}});
 function renderDreamCalendar(){
   const copy=calendarCopy(),year=calendarMonth.getFullYear(),month=calendarMonth.getMonth();
   const counts=new Map();
@@ -892,49 +1008,55 @@ function renderDreamCalendar(){
     if(date===today)button.setAttribute('aria-current','date');
     if(n)button.classList.add('has-records');
     label.textContent=String(day);count.className='cal-datecount';count.textContent=n?String(n):'';
-    button.append(label,count);button.addEventListener('click',()=>{load();calendarDay=date;renderLib(null);document.querySelector('#calGrid [data-date="'+date+'"]')?.focus({preventScroll:true});});
+    button.append(label,count);button.addEventListener('click',()=>{archiveReadOk=load();calendarDay=date;archiveMonthOnly=false;renderLib(null);document.querySelector('#calGrid [data-date="'+date+'"]')?.focus({preventScroll:true});});
     grid.append(button);
   }
   document.getElementById('calSummary').textContent=copy.summary(total);
-  document.getElementById('calFilter').textContent=calendarDay?copy.filter(calendarDay,counts.get(calendarDay)||0):copy.total(dreams.length);
-  const all=document.getElementById('calAll');all.textContent=copy.all;all.setAttribute('aria-pressed',String(calendarDay===null));
+  document.getElementById('calFilter').textContent=calendarDay?copy.filter(calendarDay,counts.get(calendarDay)||0):archiveMonthOnly?copy.summary(total):copy.total(dreams.length);
+  const all=document.getElementById('calAll');all.textContent=shelfText().allDates;all.setAttribute('aria-pressed',String(calendarDay===null&&!archiveMonthOnly));const monthButton=document.getElementById('calMonthOnly');monthButton.textContent=shelfText().monthOnly;monthButton.setAttribute('aria-pressed',String(archiveMonthOnly));
 }
 function shiftDreamMonth(step){
-  load();calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+step,1);calendarDay=null;renderLib(null);
+  archiveReadOk=load();calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+step,1);calendarDay=null;renderLib(null);
 }
 document.getElementById('calPrev').addEventListener('click',()=>shiftDreamMonth(-1));
 document.getElementById('calNext').addEventListener('click',()=>shiftDreamMonth(1));
-document.getElementById('calAll').addEventListener('click',()=>{load();calendarDay=null;renderLib(null);});
+document.getElementById('calAll').addEventListener('click',()=>{calendarDay=null;archiveMonthOnly=false;refreshShelf();});
+document.getElementById('calMonthOnly').addEventListener('click',()=>{calendarDay=null;archiveMonthOnly=!archiveMonthOnly;refreshShelf();});
 let archiveReturnId=null;
 function makeArchiveRow(d){
-  const row=document.createElement('button'),top=document.createElement('span'),title=document.createElement('span'),date=document.createElement('span'),preview=document.createElement('span'),tags=document.createElement('span'),arrow=document.createElement('span');
-  row.type='button';row.className='lib-item';row.dataset.dreamId=d.id;row.style.borderLeftColor=d.color||eCol(d.emotion);
+  const row=document.createElement('button'),top=document.createElement('span'),title=document.createElement('span'),date=document.createElement('span'),mood=document.createElement('span'),preview=document.createElement('span'),tags=document.createElement('span'),arrow=document.createElement('span');
+  row.type='button';row.className='lib-item';row.dataset.dreamId=d.id;row.style.borderLeftColor=/^#[0-9a-f]{3,8}$/i.test(d.color||'')?d.color:eCol(d.emotion);
   row.setAttribute('aria-label',(currentLang==='en'?'Open dream: ':'開啟夢境：')+d.title+'，'+fmtDate(d.createdAt));
   top.className='li-top';title.className='li-title';title.textContent=d.title;date.className='li-date';date.textContent=fmtDate(d.createdAt);top.append(title,date);
-  preview.className='li-text';preview.textContent=d.input;
+  mood.className='shelf-row-mood';mood.textContent=shelfMood(d.emotion,shelfText());mood.hidden=!d.emotion;preview.className='li-text';preview.textContent=d.input;
   tags.className='li-tags';d.tags.forEach(t=>{const tag=document.createElement('span');tag.className='li-tag';tag.textContent='#'+t;tags.append(tag);});
   arrow.className='li-chevron';arrow.setAttribute('aria-hidden','true');arrow.textContent='›';
-  row.append(top,preview,tags,arrow);
+  row.append(top,mood,preview,tags,arrow);
   row.addEventListener('click',()=>openDetail(d.id,true));
   return row;
 }
 function renderLib(filter){
-  renderDreamCalendar();const el=document.getElementById('libContent'),empty=document.getElementById('lib-empty');
-  let list=filter?dreams.filter(d=>d.emotion===filter):dreams;
-  if(calendarDay)list=list.filter(d=>calendarKey(d.createdAt)===calendarDay);
-  el.replaceChildren();
-  if(!list.length){empty.style.display='block';empty.innerHTML=calendarDay?'🌙<br>'+calendarCopy().empty:filter?'🌙<br>沒有找到「'+filter+'」相關的夢':'🌙<br>還沒有封存的夢';return;}
-  empty.style.display='none';el.append(...list.map(makeArchiveRow));
+  if(filter)archiveEmotion=filter;
+  const el=document.getElementById('libContent'),empty=document.getElementById('lib-empty');el.replaceChildren();empty.hidden=true;document.getElementById('shelfEmptySlot').append(empty);
+  if(!archiveReadOk){renderShelfFilterUI([]);renderShelfEmpty('read');return;}
+  const dateList=dreams.filter(shelfDateMatch);
+  const list=dateList.filter(d=>(!archiveEmotion||d.emotion===archiveEmotion)&&shelfKeywordMatch(d));
+  renderShelfFilterUI(list);renderDreamCalendar();
+  if(!list.length){renderShelfEmpty(!dreams.length?'first':!dateList.length&&calendarDay?'date':!dateList.length&&archiveMonthOnly?'month':'nomatch');return;}
+  el.append(...list.map(makeArchiveRow));
 }
 function returnToDreamArchive(){
-  const id=archiveReturnId;archiveReturnId=null;
+  const id=archiveReturnId,scroll=archiveReturnScroll;archiveReturnId=null;archiveReturnScroll=0;
   goTab('lib');
   const rows=[...document.querySelectorAll('#libContent button.lib-item')];
-  const target=rows.find(row=>row.dataset.dreamId===id)||document.querySelector('#calGrid button[aria-pressed="true"]')||document.getElementById('calAll');
-  target?.focus();
+  const row=rows.find(r=>r.dataset.dreamId===id);
+  const fallback=archiveCalendarOpen?document.querySelector('#calGrid button[aria-pressed="true"]')||document.getElementById('shelfCalendarToggle'):document.getElementById('shelfSearch');
+  const target=row||(archiveReadOk?fallback:document.getElementById('shelfEmptyAction'));
+  if(row){window.scrollTo(0,scroll);row.focus({preventScroll:true});const rect=row.getBoundingClientRect(),bar=document.getElementById('tabBar').getBoundingClientRect();if(rect.top<0||rect.bottom>bar.top)row.scrollIntoView({block:'center'});}
+  else target?.focus();
 }
 window.returnToDreamArchive=returnToDreamArchive;
-function openDetail(id,fromArchive=false){load();const d=dreams.find(x=>x.id===id);if(!d)return;archiveReturnId=fromArchive?id:null;document.getElementById('detContent').innerHTML=bCard(d,true)+'<div class="action-row"><button class="btn-ghost" onclick="delDream(\''+d.id+'\')" style="color:#e07090;border-color:#e07090">🗑 刪除</button></div>';bindDreamShare(document.getElementById('detContent'),d);goTab('det');document.getElementById('detBack').focus();}
+function openDetail(id,fromArchive=false){const ok=load();if(fromArchive&&!ok){archiveReadOk=false;renderLib(null);document.getElementById('shelfEmptyAction').focus();return;}const d=dreams.find(x=>x.id===id);if(!d){if(fromArchive){archiveReadOk=ok;renderLib(null);document.getElementById('shelfSearch').focus();}return;}archiveReturnId=fromArchive?id:null;archiveReturnScroll=fromArchive?window.scrollY:0;document.getElementById('detContent').innerHTML=bCard(d,true)+'<div class="action-row"><button class="btn-ghost" onclick="delDream(\''+d.id+'\')" style="color:#e07090;border-color:#e07090">🗑 刪除</button></div>';bindDreamShare(document.getElementById('detContent'),d);goTab('det');document.getElementById('detBack').focus();}
 async function delDream(id){
   if(!confirm('確定要刪除這個夢嗎？'))return;
   try{await mutateDreamArchive(list=>list.filter(d=>d.id!==id));}
