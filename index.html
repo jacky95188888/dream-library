@@ -331,7 +331,7 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 #v-explore [hidden]{display:none!important}
 @media(max-width:380px){.explore-shell{margin:0 10px}.explore-panel{padding:14px}.explore-hero-copy{padding:15px}.explore-title{font-size:1.32rem}.explore-flow{gap:4px}}
 /* Luna's private archive: a celestial shelf, real counts, and combined local filters. */
-#v-lib{padding-bottom:38px}
+#v-lib,#v-det{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .shelf-head{margin:15px 14px 12px;position:relative;overflow:hidden;border:1px solid rgba(227,193,128,.45);border-radius:22px;background:radial-gradient(ellipse at 90% 0,#8059a956,transparent 62%),linear-gradient(145deg,#2c204d,#1a1132);box-shadow:0 9px 24px rgba(10,6,27,.42)}
 .shelf-head-top{min-height:112px;padding:17px 116px 9px 16px;position:relative}
 .shelf-head-art{position:absolute;right:1px;top:0;width:118px;height:112px;pointer-events:none}
@@ -1051,7 +1051,7 @@ function returnToDreamArchive(){
   const rows=[...document.querySelectorAll('#libContent button.lib-item')];
   const row=rows.find(r=>r.dataset.dreamId===id);
   const fallback=archiveCalendarOpen?document.querySelector('#calGrid button[aria-pressed="true"]')||document.getElementById('shelfCalendarToggle'):document.getElementById('shelfSearch');
-  const target=row||(archiveReadOk?fallback:document.getElementById('shelfEmptyAction'));
+  const target=row||(archiveReadOk&&dreams.length?fallback:document.getElementById('shelfEmptyAction'));
   if(row){window.scrollTo(0,scroll);row.focus({preventScroll:true});const rect=row.getBoundingClientRect(),bar=document.getElementById('tabBar').getBoundingClientRect();if(rect.top<0||rect.bottom>bar.top)row.scrollIntoView({block:'center'});}
   else target?.focus();
 }
