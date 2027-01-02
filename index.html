@@ -399,6 +399,7 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 #v-home .lobby .emo-chip img{width:32px!important;height:32px!important;object-fit:contain!important}
 #v-home .lobby .emo-chip span{font-size:.82rem!important;white-space:normal!important}
 @media(max-width:260px){#v-home .lobby .emo-row{grid-template-columns:1fr 1fr}#v-home .luna-stage{height:250px!important}}
+.lobby-affirm-note{padding:12px 14px;border:1px solid #5f4d83;border-radius:12px;background:#21183a;color:#eadbff;font-size:.88rem;line-height:1.55;margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -631,6 +632,7 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 <div id="v-rank" class="view"><div class="pg-hd"><h2>趣味夢境排行</h2><p>創作趣味分數，非心理測量。</p></div><div id="rankContent"></div></div>
 <div id="v-aff" class="view">
   <div class="decl-wrap">
+    <p class="lobby-affirm-note" data-lobby-en="Optional reflection prompts; no promise of health, wealth, or relationship outcomes.">這些是自選提醒，不保證健康、財富或關係結果。</p>
     <div class="decl-card">
       <span class="dc-moon" id="dc-moon">💰</span>
       <div class="dc-badge" id="dc-badge">💰 金錢豐盛</div>
@@ -1060,7 +1062,7 @@ async function delDream(id){
 }
 window.openDetail=openDetail;window.delDream=delDream;
 const PAT=[{name:'深海探索者',icon:'🌊',emo:['平靜','迷茫'],desc:'你的內心像深海，靜謐卻深不可測。你習慣獨自思考，對情緒有高度敏感。'},{name:'天空流浪者',icon:'🪶',emo:['喜悅','興奮'],desc:'你的靈魂渴望自由，不喜歡被束縛。你對新事物充滿好奇，容易被美好的事感動。'},{name:'夜行守護者',icon:'🌑',emo:['恐懼','焦慮'],desc:'你把很多事情放在心裡。你是那種不說但很在乎的人，外表冷靜，內心有一座需要被看見的火山。'},{name:'月光詩人',icon:'🌕',emo:['悲傷','溫暖'],desc:'你感情豐富，容易被細節感動。一首歌、一個味道，就能讓你想起很多事。'}];
-function renderPA(){const el=document.getElementById('paContent'),en=currentLang==='en';el.replaceChildren();const box=lobbyNode('div','infocard lobby-observation'),counts=new Map();dreams.forEach(d=>{const key=d.emotion||'';counts.set(key,(counts.get(key)||0)+1)});box.append(lobbyNode('h3','',en?'Saved mood labels':'已收藏的自選情緒'),lobbyNode('p','',dreams.length+(en?' saved dreams':' 則收藏')),lobbyNode('p','',en?'These are observations of labels you chose. They are not a psychological assessment.':'這些只反映你選擇的情緒標記，不是診斷、人格或能量測量。'));if(!dreams.length)box.append(lobbyNode('p','',en?'No saved dreams yet.':'尚無收藏；不需要勉強記得夢。'));const labels={焦慮:'Anxious',恐懼:'Afraid',平靜:'Calm',喜悅:'Joyful',悲傷:'Sad',迷茫:'Confused',溫暖:'Warm',興奮:'Excited'};for(const [key,n] of counts){const row=lobbyNode('div','bar-row');const track=lobbyNode('div','bar-track');const fill=lobbyNode('div','bar-fill');fill.style.width=(n/dreams.length*100)+'%';fill.style.background='#b89be7';track.append(fill);row.append(lobbyNode('span','bar-label',en?(labels[key]||key||'Unmarked'):(key||'未標記')),track,lobbyNode('span','bar-n',n));box.append(row)}el.append(box);}
+function renderPA(){const el=document.getElementById('paContent'),en=currentLang==='en';el.replaceChildren();const box=lobbyNode('div','infocard lobby-observation'),counts=new Map();dreams.forEach(d=>{const key=d.emotion||'';if(Object.hasOwn(EC,key))counts.set(key,(counts.get(key)||0)+1)});const known=[...counts.values()].reduce((a,b)=>a+b,0);box.append(lobbyNode('h3','',en?'Saved mood labels':'已收藏的自選情緒'),lobbyNode('p','',dreams.length+(en?' saved dreams':' 則收藏')),lobbyNode('p','',en?'Recognized labels: '+known+' · Unselected/unknown: '+(dreams.length-known):'已識別標記 '+known+' 則・未選／未知 '+(dreams.length-known)+' 則'),lobbyNode('p','',en?'These are observations of labels you chose. They are not a psychological assessment. Bars use recognized labels as their denominator.':'這些只反映你選擇的情緒標記，不是診斷、人格或能量測量。長條以已識別標記為分母。'));if(!dreams.length)box.append(lobbyNode('p','',en?'No saved dreams yet.':'尚無收藏；不需要勉強記得夢。'));const labels={焦慮:'Anxious',恐懼:'Afraid',平靜:'Calm',喜悅:'Joyful',悲傷:'Sad',迷茫:'Confused',溫暖:'Warm',興奮:'Excited'};for(const [key,n] of counts){const row=lobbyNode('div','bar-row');const track=lobbyNode('div','bar-track');const fill=lobbyNode('div','bar-fill');fill.style.width=(n/known*100)+'%';fill.style.background='#b89be7';track.append(fill);row.append(lobbyNode('span','bar-label',en?(labels[key]||key||'Unmarked'):(key||'未標記')),track,lobbyNode('span','bar-n',n));box.append(row)}el.append(box);}
 function gauge(label,val,color){return'<div class="gauge-wrap"><div class="gauge-label"><span>'+label+'</span><span>'+val+'%</span></div><div class="gauge-track"><div class="gauge-fill" style="width:'+val+'%;background:'+color+'"></div></div></div>';}
 function renderCol(){const el=document.getElementById('colContent');el.replaceChildren();if(!dreams.length){el.append(lobbyNode('div','empty',currentLang==='en'?'Saved dreams appear here.':'記錄夢境後可閱讀收藏卡'));return;}const grid=lobbyNode('div','col-grid');dreams.forEach(d=>{const b=lobbyNode('button','col-card');b.type='button';b.onclick=()=>openCard(d.id);const inner=lobbyNode('span','col-card-inner');inner.append(lobbyNode('span','col-card-title',d.title),lobbyNode('span','col-card-date',fmtDate(d.createdAt)),lobbyNode('span','col-card-poem',d.poem),lobbyNode('span','col-card-emo',d.emotion));b.append(inner);grid.append(b)});el.append(grid);}
 function openCard(id){const d=dreams.find(x=>x.id===id);if(!d)return;const el=document.getElementById('cardModal');el.replaceChildren();el.append(lobbyNode('h2','',d.title),lobbyNode('span','cs-label',currentLang==='en'?'Creative dream story':'創作夢境故事'),lobbyNode('div','lobby-story',d.story),lobbyNode('div','poem-box',d.poem));const tags=lobbyNode('div','tags');d.tags.forEach(t=>tags.append(lobbyNode('span','tag','#'+t)));el.append(tags);document.getElementById('cardOverlay').classList.add('on');}
@@ -1443,7 +1445,7 @@ window.applyLang = function applyLang() {
   const rankH2 = document.querySelector('#v-rank .pg-hd h2');
   const rankP = document.querySelector('#v-rank .pg-hd p');
   if(rankH2) rankH2.textContent = isEN?'Playful dream ranking':'趣味夢境排行';
-  if(rankP) rankP.textContent = isEN?'Creative story scores, not psychological measurements.':'創作趣味分數，非心理測量。';
+  if(rankP) rankP.textContent = isEN?'Creative story scores, not psychological measurements.':'創作趣味分數，非心理測量。';if(document.getElementById('v-rank').classList.contains('on'))renderRank();if(document.getElementById('v-col').classList.contains('on'))renderCol();
 
   // Chat
   const nickInp = document.getElementById('nickInput');
