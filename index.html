@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>夢境圖書館</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -387,6 +387,20 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 </style>
 <link rel="stylesheet" href="dream-luxury-v3.css?v=20260925-0742">
 <link rel="stylesheet" href="dream-reference-v1.css?v=20260927-6">
+<style>
+.lobby{padding:0 14px 12px;color:#f1e9ff}.lobby-heading{margin:0 0 11px;padding:13px 0 0}.lobby-heading h1,.lobby-heading h2,.lobby-moods h2{color:#ead4a4;font-size:1.23rem;font-weight:700;line-height:1.35;margin:4px 0}.lobby-kicker{font-size:.68rem;letter-spacing:.15em;color:#c4a8e8}.lobby-heading p,.lobby-moods p{color:#d4c5e9;font-size:.88rem;line-height:1.5;margin:4px 0 9px}.lobby .dream-primary{width:100%;margin:0;text-align:left;color:inherit;font:inherit;min-height:76px;white-space:normal}.lobby-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 22px}.lobby-route{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:13px;border-radius:17px;background:linear-gradient(145deg,#292044,#19152f);border:1px solid #786099;color:#f1e9ff;text-align:left;font:inherit;min-height:108px;overflow-wrap:anywhere}.lobby-route strong,.lobby-card strong{font-size:1rem;line-height:1.35}.lobby-route small,.lobby-card small{font-size:.78rem;line-height:1.5;color:#d7c9ec}.route-mark{color:#e6cb8f;font-size:1.3rem}.lobby-moods{border:1px solid #53416f;background:#17132c;border-radius:18px;padding:13px;margin:18px 0}.lobby .emo-row{padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible}.lobby .emo-chip{font:inherit;color:#efdefd;background:#24203f;border:1px solid #514367;border-radius:12px;padding:6px;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}.lobby .emo-ring{width:34px;height:34px}.lobby .emo-chip span{font-size:.82rem;color:#eadfff;overflow-wrap:anywhere}.lobby-chapter h3{font-size:.91rem;color:#e6cb8f;padding:9px 0;margin:0;border-bottom:1px solid #5d476d}.lobby-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 20px}.lobby-card{display:flex;flex-direction:column;position:relative;min-width:0;overflow:hidden;border:1px solid #6b557d;border-radius:14px;background:linear-gradient(145deg,#2a2041,#19162d);color:#f1e9ff;font:inherit;text-align:left;padding:0;overflow-wrap:anywhere}.lobby-card img{width:100%;height:auto;display:block;object-fit:contain;aspect-ratio:2/1;background:#19152d}.lobby-card-label{display:grid;gap:4px;padding:10px 24px 12px 9px}.lobby-arrow{position:absolute;bottom:12px;right:8px;color:#d8be91;font-size:1.2rem}.lobby-all{background:#211b3d;border:1px solid #7e639e;border-radius:10px;color:#e8d9ff;padding:9px;min-height:44px;font:inherit}.lobby .recent-wrap,.lobby .tianheng-link{margin-left:0;margin-right:0}.lobby button:focus-visible,.lobby a:focus-visible,.lobby-safe-row:focus-visible,.col-card:focus-visible{outline:3px solid #f4d99b;outline-offset:2px}.lobby-safe-row{width:100%;text-align:left;font:inherit;color:inherit;max-width:100%;overflow-wrap:anywhere}.rank-item.lobby-safe-row{width:calc(100% - 32px)}.col-card{font:inherit;color:inherit;text-align:left;background:#271d40;min-width:0;overflow-wrap:anywhere}.col-card-inner{display:flex;flex-direction:column;gap:10px}.lobby-story{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;line-height:1.8}.lobby-observation p{margin:12px 0;line-height:1.6}.lobby-observation h3{color:#e6cb8f}#v-home,#v-pa,#v-col,#v-rank{padding-bottom:calc(92px + env(safe-area-inset-bottom))}.luna-art{min-height:0;max-height:470px;object-fit:cover;object-position:center top}.lobby .hall{border-top:1px solid #5e496f;margin-top:18px}.lobby-card-label small{display:block}.lobby-route small{display:block}.lobby .dream-primary-copy{min-width:0;overflow-wrap:anywhere}@media(max-width:260px){.lobby-grid,.lobby-secondary{grid-template-columns:1fr}.lobby .emo-row{grid-template-columns:1fr 1fr}}
+/* Override legacy homepage-only sizing rules for the new controls. */
+#v-home .lobby .dream-primary{margin:0!important;width:100%;min-height:72px!important}
+#v-home .lobby .dream-primary-copy strong,#v-home .lobby .dream-primary-copy small{white-space:normal!important;font-size:1rem!important}
+#v-home .lobby .dream-primary-copy small{font-size:.78rem!important}
+#v-home .lobby .emo-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));margin:0!important;gap:8px!important}
+#v-home .lobby .emo-chip{width:auto!important;min-height:55px!important}
+#v-home .lobby .emo-chip .emo-ring{width:32px!important;height:32px!important}
+#v-home .lobby .emo-chip img{width:32px!important;height:32px!important;object-fit:contain!important}
+#v-home .lobby .emo-chip span{font-size:.82rem!important;white-space:normal!important}
+@media(max-width:260px){#v-home .lobby .emo-row{grid-template-columns:1fr 1fr}#v-home .luna-stage{height:250px!important}}
+.lobby-affirm-note{padding:12px 14px;border:1px solid #5f4d83;border-radius:12px;background:#21183a;color:#eadbff;font-size:.88rem;line-height:1.55;margin:0 0 14px}
+</style>
 </head>
 <body>
 <div id="stars"></div>
@@ -430,7 +444,7 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
         <div class="luna-welcome" id="luna-text">歡迎回來…<br>你的故事<br>特別美麗呢。</div>
       </div>
       <div class="luna-glass">
-        <div class="metric-label">夢境波動</div>
+        <div class="metric-label">收藏則數</div>
         <div class="metric-value" id="luna-wave-pct">--</div>
         <div class="metric-mood" id="luna-mood">◇ 平穩</div>
       </div>
@@ -439,13 +453,13 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
     <!-- 右側資訊（疊在圖上） -->
     <div class="luna-rail right">
       <div class="luna-glass center">
-        <div class="metric-label">靈魂同步</div>
+        <div class="metric-label">夢境收藏</div>
         <div class="sync-ring">
           <svg width="44" height="44" viewBox="0 0 44 44">
             <circle cx="22" cy="22" r="17" fill="none" stroke="rgba(120,80,255,0.2)" stroke-width="3.5"/>
             <circle cx="22" cy="22" r="17" fill="none" stroke="#9370db" stroke-width="3.5" stroke-dasharray="106.8" id="sync-circle" stroke-dashoffset="32" stroke-linecap="round" transform="rotate(-90 22 22)"/>
           </svg>
-          <div class="sync-value" id="sync-pct">71%</div>
+          <div class="sync-value" id="sync-pct">0</div>
         </div>
       </div>
       <div class="luna-glass center">
@@ -462,14 +476,22 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
     <div class="luna-tap">點擊喚醒 Luna ✦</div>
   </div>
 </div>
-  <!-- 首頁主入口：記錄夢境 -->
-   <div class="dream-primary" onclick="goTab('rec')"><div class="dream-primary-icon">夢</div><div class="dream-primary-copy"><strong>把昨夜的夢，放進圖書館</strong><small>Luna 將為你閱讀潛意識留下的訊息</small></div><div class="dream-primary-arrow">›</div></div>
-
-  <button class="explore-entry" type="button" id="openExplore">
-    <span class="ex-seal" aria-hidden="true">✧</span><span class="ex-copy"><span class="ex-kicker" id="exploreEntryKicker">NEW · LUNA DREAM STUDIO</span><strong id="exploreEntryTitle">Luna・夢境探索室</strong><small id="exploreEntryDesc">看見畫面、找到聯想，創作自己的夢之展櫃</small></span><span class="ex-entry-arrow" aria-hidden="true">›</span>
-  </button>
-
-  <a class="tianheng-link" href="https://jacky95188888.github.io/-/" referrerpolicy="no-referrer" aria-label="探索天衡・九維命理">
+<section class="lobby"><div class="lobby-heading"><span class="lobby-kicker">LUNA · THE DREAM LIBRARY</span><h1><span data-lobby-en="Luna · The Lobby">Luna・入館大廳</span></h1><p><span data-lobby-en="Begin with what you need tonight.">今夜，從你想做的事開始。</span></p></div>
+<button type="button" class="dream-primary" onclick="goTab('rec')"><span class="dream-primary-icon">夢</span><span class="dream-primary-copy"><strong data-lobby-en="Record last night’s dream">記下昨夜的夢</strong><small data-lobby-en="Save a fragment and explore its creative reading">寫下片段，閱讀創作性解夢</small></span><span class="dream-primary-arrow" aria-hidden="true">›</span></button>
+<div class="lobby-secondary"><button type="button" class="lobby-route" id="openExplore"><span class="route-mark" aria-hidden="true">✧</span><span id="exploreEntryTitle"><strong data-lobby-en="Explore without a dream">沒有夢也能探索</strong></span><small data-lobby-en="Fictional example · 3 steps">虛構例子・三步創作</small></button><button type="button" class="lobby-route" id="lobbyFind" onclick="resetShelfFilters();goTab('lib');document.getElementById('shelfSearch').focus()"><span class="route-mark" aria-hidden="true">▥</span><strong data-lobby-en="Find my dreams">尋找我的夢</strong><small data-lobby-en="Local archive · search">本機藏書閣・搜尋</small></button></div>
+<section class="lobby-moods"><h2><span data-lobby-en="Find dreams by mood">依情緒找夢</span></h2><p><span data-lobby-en="Search the mood labels you saved.">搜尋你已收藏的自選標記。</span></p>  <div class="emo-row">
+    <button type="button" class="emo-chip" data-mood-route="焦慮" onclick="quickEmo('焦慮')"><div class="emo-ring"><img class="mood-illustration" src="assets/mood-anxious-v1.webp" alt="" loading="lazy"></div><span data-lobby-en="Anxious">焦慮</span></button>
+    <button type="button" class="emo-chip" data-mood-route="恐懼" onclick="quickEmo('恐懼')"><div class="emo-ring"><img class="mood-illustration" src="assets/mood-fear-v1.webp" alt="" loading="lazy"></div><span data-lobby-en="Afraid">恐懼</span></button>
+    <button type="button" class="emo-chip" data-mood-route="平靜" onclick="quickEmo('平靜')"><div class="emo-ring"><img class="mood-illustration" src="assets/mood-calm-v1.webp" alt="" loading="lazy"></div><span data-lobby-en="Calm">平靜</span></button>
+    <button type="button" class="emo-chip" data-mood-route="喜悅" onclick="quickEmo('喜悅')"><div class="emo-ring"><img class="mood-illustration" src="assets/mood-joy-v1.webp" alt="" loading="lazy"></div><span data-lobby-en="Joyful">喜悅</span></button>
+    <button type="button" class="emo-chip" data-mood-route="悲傷" onclick="quickEmo('悲傷')"><div class="emo-ring"><img class="mood-illustration" src="assets/mood-sadness-v1.webp" alt="" loading="lazy"></div><span data-lobby-en="Sad">悲傷</span></button>
+    <button type="button" class="emo-chip" data-mood-route="迷茫" onclick="quickEmo('迷茫')"><div class="emo-ring"><img class="mood-illustration" src="assets/mood-confusion-v1.webp" alt="" loading="lazy"></div><span data-lobby-en="Confused">迷茫</span></button>
+  </div>
+</section>
+<div class="lobby-heading hall"><span class="lobby-kicker">✦ COLLECTION OF ROOMS</span><h2><span data-lobby-en="Eight rooms">館內八扇門</span></h2></div>
+<section class="lobby-chapter"><h3><span data-lobby-en="Ⅰ Record & read">Ⅰ 記錄與閱讀</span></h3><div class="lobby-grid"><button type="button" class="lobby-card" data-route="rec" onclick="goTab('rec')"><img src="assets/feature-card-dream.webp" alt="" loading="lazy"><span class="lobby-card-label"><strong data-lobby-en="Record & reflect">記錄與解夢</strong><small data-lobby-en="Write a dream fragment">寫下夢的片段</small></span><span aria-hidden="true" class="lobby-arrow">›</span></button><button type="button" class="lobby-card" data-route="lib" onclick="goTab('lib')"><img src="assets/feature-card-library.webp" alt="" loading="lazy"><span class="lobby-card-label"><strong data-lobby-en="Dream archive">星夜藏書閣</strong><small data-lobby-en="Find local entries">搜尋本機收藏</small></span><span aria-hidden="true" class="lobby-arrow">›</span></button><button type="button" class="lobby-card" data-route="col" onclick="goTab('col')"><img src="assets/feature-card-collection.webp" alt="" loading="lazy"><span class="lobby-card-label"><strong data-lobby-en="Keepsake cards">收藏卡片</strong><small data-lobby-en="Read saved creations">閱讀收藏中的創作</small></span><span aria-hidden="true" class="lobby-arrow">›</span></button><button type="button" class="lobby-card" data-route="rank" onclick="goTab('rank')"><img src="assets/feature-card-daily.webp" alt="" loading="lazy"><span class="lobby-card-label"><strong data-lobby-en="Dream ranking">趣味夢境排行</strong><small data-lobby-en="Sort by playful story scores">依創作趣味分數排列</small></span><span aria-hidden="true" class="lobby-arrow">›</span></button></div></section><section class="lobby-chapter"><h3><span data-lobby-en="Ⅱ Reflect & unwind">Ⅱ 自我觀察與放鬆</span></h3><div class="lobby-grid"><button type="button" class="lobby-card" data-route="pa" onclick="goTab('pa')"><img src="assets/feature-card-personality.webp" alt="" loading="lazy"><span class="lobby-card-label"><strong data-lobby-en="Mood observations">情緒觀察</strong><small data-lobby-en="Count your own mood labels">自選情緒標記計數</small></span><span aria-hidden="true" class="lobby-arrow">›</span></button><button type="button" class="lobby-card" data-route="aff" onclick="goTab('aff')"><img src="assets/feature-card-meditation.webp" alt="" loading="lazy"><span class="lobby-card-label"><strong data-lobby-en="Affirmations">冥想宣言</strong><small data-lobby-en="Read encouraging phrases">閱讀自我鼓勵短句</small></span><span aria-hidden="true" class="lobby-arrow">›</span></button><button type="button" class="lobby-card" data-route="ambient" onclick="goTab('ambient')"><img src="assets/feature-card-ambient.webp" alt="" loading="lazy"><span class="lobby-card-label"><strong data-lobby-en="Ambient sounds">環境音樂</strong><small data-lobby-en="Listen to ambient audio">聆聽環境音效</small></span><span aria-hidden="true" class="lobby-arrow">›</span></button></div></section><section class="lobby-chapter"><h3><span data-lobby-en="Ⅲ Meet other travelers">Ⅲ 與旅人相遇</span></h3><div class="lobby-grid"><button type="button" class="lobby-card" data-route="chat" onclick="goTab('chat')"><img src="assets/feature-card-connection.webp" alt="" loading="lazy"><span class="lobby-card-label"><strong data-lobby-en="Public chat">公開聊天室</strong><small data-lobby-en="Talk with other visitors">與其他旅人交流</small></span><span aria-hidden="true" class="lobby-arrow">›</span></button></div></section>
+<div class="lobby-heading hall"><h2><span data-lobby-en="Recent entries">最近收藏</span></h2><button type="button" class="lobby-all" onclick="resetShelfFilters();goTab('lib')"><span data-lobby-en="View all ›">查看全部 ›</span></button></div><div class="recent-wrap"><div id="recent-list"></div><div id="recent-empty" class="recent-empty" style="display:none">還沒有夢境記錄 🌙</div></div>
+<div class="lobby-heading hall"><h2><span data-lobby-en="Outside the library">館外服務</span></h2></div>  <a class="tianheng-link" href="https://jacky95188888.github.io/-/" referrerpolicy="no-referrer" aria-label="探索天衡・九維命理">
     <span class="tianheng-seal" aria-hidden="true">衡</span>
     <span class="tianheng-link-copy"><strong>天衡・九維命理</strong><small>繼續探索東方命理與自我認識</small></span>
     <span class="tianheng-link-arrow" aria-hidden="true">›</span>
@@ -481,34 +503,7 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
     <span class="tianheng-link-arrow" aria-hidden="true">›</span>
   </a>
 
-  <!-- 對話區（Luna 下方） -->
-    
-
-<!-- 功能選單 -->
-
-  <div class="stitle">· 依情緒找夢 ·</div>
-  <div class="emo-row">
-    <div class="emo-chip" onclick="quickEmo('焦慮')"><div class="emo-ring"><img class="mood-illustration" src="assets/mood-anxious-v1.webp" alt="" loading="lazy"></div><span>焦慮夢</span></div>
-    <div class="emo-chip" onclick="quickEmo('恐懼')"><div class="emo-ring"><img class="mood-illustration" src="assets/mood-fear-v1.webp" alt="" loading="lazy"></div><span>恐懼夢</span></div>
-    <div class="emo-chip" onclick="quickEmo('平靜')"><div class="emo-ring"><img class="mood-illustration" src="assets/mood-calm-v1.webp" alt="" loading="lazy"></div><span>平靜夢</span></div>
-    <div class="emo-chip" onclick="quickEmo('喜悅')"><div class="emo-ring"><img class="mood-illustration" src="assets/mood-joy-v1.webp" alt="" loading="lazy"></div><span>喜悅夢</span></div>
-    <div class="emo-chip" onclick="quickEmo('悲傷')"><div class="emo-ring"><img class="mood-illustration" src="assets/mood-sadness-v1.webp" alt="" loading="lazy"></div><span>悲傷夢</span></div>
-    <div class="emo-chip" onclick="quickEmo('迷茫')"><div class="emo-ring"><img class="mood-illustration" src="assets/mood-confusion-v1.webp" alt="" loading="lazy"></div><span>迷茫夢</span></div>
-  </div>
-  <div class="stitle">· 功能入口 ·</div>
-  <div class="feat-grid">
-    <div class="fc fc1" onclick="goTab('rec')"><div class="fc-ico">夢</div><div class="fc-name">解夢</div><div class="fc-desc">探索象徵與訊息</div><div class="fc-arr">›</div></div>
-    <div class="fc fc2" onclick="goTab('lib')"><div class="fc-ico">書</div><div class="fc-name">圖書館</div><div class="fc-desc">夢境知識庫</div><div class="fc-arr">›</div></div>
-    <div class="fc fc3" onclick="goTab('pa')"><div class="fc-ico">心</div><div class="fc-name">人格</div><div class="fc-desc">內在性格特質</div><div class="fc-arr">›</div></div>
-    <div class="fc fc4" onclick="goTab('col')"><div class="fc-ico">藏</div><div class="fc-name">收藏</div><div class="fc-desc">重要夢境</div><div class="fc-arr">›</div></div>
-    <div class="fc fc5" onclick="goTab('rank')"><div class="fc-ico">析</div><div class="fc-name">每日解析</div><div class="fc-desc">AI潛意識洞察</div><div class="fc-arr">›</div></div>
-    <div class="fc fc6" onclick="goTab('chat')"><div class="fc-ico">緣</div><div class="fc-name">夢境交友</div><div class="fc-desc">靈魂頻率配對</div><div class="fc-arr">›</div></div>
-    <div class="fc fc7" onclick="goTab('aff')"><div class="fc-ico">願</div><div class="fc-name">冥想宣言</div><div class="fc-desc">潛意識編程</div><div class="fc-arr">›</div></div>
-    <div class="fc fc8" onclick="goTab('ambient')"><div class="fc-ico">音</div><div class="fc-name">環境音樂</div><div class="fc-desc">夢境氛圍音效</div><div class="fc-arr">›</div></div>
-  </div>
-  <div class="stitle">最近記錄 <a onclick="goTab('lib')">查看全部 ›</a></div>
-  <div class="recent-wrap"><div id="recent-list"></div><div id="recent-empty" class="recent-empty" style="display:none">還沒有夢境記錄 🌙</div></div>
-  <div class="luna-chatbox">
+</section>  <div class="luna-chatbox">
     <div class="luna-prompts">
       <button onclick="sendToLuna('我想聊天')">我想聊天</button>
       <button onclick="sendToLuna('我的夢境怎麼了？')">我的夢境怎麼了？</button>
@@ -632,11 +627,12 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 
 </div>
 <div id="v-det" class="view"><button class="back-btn" id="detBack" onclick="returnToDreamArchive()">← 返回圖書館</button><div id="detContent"></div></div>
-<div id="v-pa" class="view"><div class="pg-hd"><h2>🧠 人格分析</h2><p>你的夢境透露的靈魂特質</p></div><div id="paContent"></div></div>
+<div id="v-pa" class="view"><div class="pg-hd"><h2>情緒觀察</h2><p>自選標記的紀錄，不是人格測驗。</p></div><div id="paContent"></div></div>
 <div id="v-col" class="view"><div class="pg-hd"><h2>🎴 收藏卡片</h2><p>點選卡片查看完整內容</p></div><div id="colContent"></div></div>
-<div id="v-rank" class="view"><div class="pg-hd"><h2>🏆 夢境排行</h2><p>你最離奇的夢</p></div><div id="rankContent"></div></div>
+<div id="v-rank" class="view"><div class="pg-hd"><h2>趣味夢境排行</h2><p>創作趣味分數，非心理測量。</p></div><div id="rankContent"></div></div>
 <div id="v-aff" class="view">
   <div class="decl-wrap">
+    <p class="lobby-affirm-note" data-lobby-en="Optional reflection prompts; no promise of health, wealth, or relationship outcomes.">這些是自選提醒，不保證健康、財富或關係結果。</p>
     <div class="decl-card">
       <span class="dc-moon" id="dc-moon">💰</span>
       <div class="dc-badge" id="dc-badge">💰 金錢豐盛</div>
@@ -673,7 +669,7 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 <div id="v-chat" class="view">
   <div id="chatSetupArea">
     <div class="pg-hd"><h2>🌙 夢境聊天室</h2><p>與來自各地的夢境旅人交流</p></div>
-    <div class="chat-setup-box"><div class="chat-setup-title">進入夢境頻道</div><p>為自己取一個夢境暱稱<br>讓靈魂在星光下溫柔相遇</p><div class="nick-row"><input class="nick-inp" type="text" id="nickInput" placeholder="輸入你的夢境暱稱..." maxlength="12" onkeydown="if(event.key==='Enter')joinChat()"><button class="nick-go" onclick="joinChat()">開啟頻道</button></div><div class="chat-privacy">◇ 匿名進入・不顯示真實身分 ◇</div></div>
+    <div class="chat-setup-box"><div class="chat-setup-title">進入夢境頻道</div><p>為自己取一個夢境暱稱<br>讓靈魂在星光下溫柔相遇</p><div class="nick-row"><input class="nick-inp" type="text" id="nickInput" placeholder="輸入你的夢境暱稱..." maxlength="12" onkeydown="if(event.key==='Enter')joinChat()"><button class="nick-go" onclick="joinChat()">開啟頻道</button></div><div class="chat-privacy">公開頻道：他人可閱讀訊息，請勿分享私密夢文、身分或聯絡資訊。</div></div>
   </div>
   <div id="chatRoomArea" style="display:none">
     <div class="chat-room-head"><div class="chat-room-identity"><h2 id="chatTitle">🌙 夢境聊天室</h2><p>Dreamers' Whisper Room</p></div><div id="chatOnline" class="chat-online-pill">連線中...</div></div>
@@ -681,7 +677,7 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
       <div class="chat-msgs" id="chatMsgs"><div style="text-align:center;color:var(--muted);font-size:.72rem;padding:20px">正在連接夢境頻道...</div></div>
       <div class="chat-input-row"><input type="text" id="chatInput" placeholder="分享你的夢境..." maxlength="100" enterkeyhint="send" onkeydown="if(event.key==='Enter')sendMsg()"><button class="chat-send" onclick="sendMsg()" aria-label="傳送訊息">➤</button></div>
     </div>
-    <div class="chat-hint">月光守則｜請保持友善，尊重每一段夢境 🌙</div>
+    <div class="chat-hint">公開頻道｜請勿張貼私密夢文、身分或聯絡資訊。</div>
   </div>
 </div>
 </div>
@@ -768,7 +764,7 @@ function goTab(v){if(v!=='explore'&&document.getElementById('v-explore')?.classL
 window.goTab=goTab;
 function findLuna(){goTab('home');setTimeout(function(){var i=document.getElementById('luna-input');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'});}},200);}window.findLuna=findLuna;
 
-function quickEmo(emo){selEmo=emo;goTab('rec');setTimeout(()=>document.querySelectorAll('.mtag').forEach(x=>x.classList.toggle('on',x.dataset.e===emo)),100);}
+function quickEmo(emo){resetShelfFilters();archiveEmotion=emo;goTab('lib');document.getElementById('shelfEmotion').focus();}
 window.quickEmo=quickEmo;
 const SK='dlv2';let dreams=[],selEmo='',selStyle='電影感';
 function readDreamArchive(){
@@ -935,7 +931,8 @@ function bindDreamShare(container,d){
   const btn=container.querySelector('.dream-share-preview');
   if(btn)btn.addEventListener('click',()=>openSharePreview(d,btn));
 }
-function renderRecent(){const list=dreams.slice(0,3);const el=document.getElementById('recent-list');const empty=document.getElementById('recent-empty');if(!list.length){el.innerHTML='';empty.style.display='block';return;}empty.style.display='none';el.innerHTML=list.map(d=>'<div class="ri" onclick="openDetail(\''+d.id+'\')"><div class="ri-top"><div class="ri-title">'+d.title+'</div><div class="ri-date">'+fmtDate(d.createdAt)+'</div></div><div class="ri-text">'+d.input+'</div></div>').join('');}
+function lobbyNode(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function renderRecent(){const el=document.getElementById('recent-list'),empty=document.getElementById('recent-empty');el.replaceChildren();empty.style.display=dreams.length?'none':'block';dreams.slice(0,3).forEach(d=>{const b=lobbyNode('button','ri lobby-safe-row');b.type='button';b.onclick=()=>openDetail(d.id);const top=lobbyNode('span','ri-top');top.append(lobbyNode('span','ri-title',d.title),lobbyNode('span','ri-date',fmtDate(d.createdAt)));b.append(top,lobbyNode('span','ri-text',d.input));el.append(b);});}
 // Calendar uses exactly the same local day key as the existing archive display.
 let calendarMonth=new Date(),calendarDay=null,archiveMonthOnly=false,archiveQuery='',archiveEmotion='',archiveCalendarOpen=false,archiveReadOk=true,archiveEmptyMode='first',archiveReturnScroll=0;
 function calendarKey(date){return fmtDate(date);}
@@ -1065,14 +1062,14 @@ async function delDream(id){
 }
 window.openDetail=openDetail;window.delDream=delDream;
 const PAT=[{name:'深海探索者',icon:'🌊',emo:['平靜','迷茫'],desc:'你的內心像深海，靜謐卻深不可測。你習慣獨自思考，對情緒有高度敏感。'},{name:'天空流浪者',icon:'🪶',emo:['喜悅','興奮'],desc:'你的靈魂渴望自由，不喜歡被束縛。你對新事物充滿好奇，容易被美好的事感動。'},{name:'夜行守護者',icon:'🌑',emo:['恐懼','焦慮'],desc:'你把很多事情放在心裡。你是那種不說但很在乎的人，外表冷靜，內心有一座需要被看見的火山。'},{name:'月光詩人',icon:'🌕',emo:['悲傷','溫暖'],desc:'你感情豐富，容易被細節感動。一首歌、一個味道，就能讓你想起很多事。'}];
-function renderPA(){const el=document.getElementById('paContent');if(dreams.length<2){el.innerHTML='<div class="empty"><span class="e-icon">🧠</span>再記錄幾個夢<br>人格分析就會出現</div>';return;}const ec={};dreams.forEach(d=>{ec[d.emotion]=(ec[d.emotion]||0)+1;});const te=Object.entries(ec).sort((a,b)=>b[1]-a[1])[0]?.[0]||'迷茫';const type=PAT.find(t=>t.emo.includes(te))||PAT[0];const anx=Math.round(((ec['焦慮']||0)+(ec['恐懼']||0)+(ec['悲傷']||0))/dreams.length*100);const joy=Math.round(((ec['喜悅']||0)+(ec['溫暖']||0)+(ec['興奮']||0))/dreams.length*100);const myst=Math.round(((ec['迷茫']||0)+(ec['平靜']||0))/dreams.length*100);const tc={};dreams.forEach(d=>{const th=dTh(d.input);if(th)tc[th]=(tc[th]||0)+1;});const topTh=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,3);const thN={水:'水與情緒',飛:'自由渴望',追:'壓力逃避',家:'歸屬安全',迷:'人生迷惘',死:'結束重生',愛:'愛與連結',考:'表現焦慮',動:'本能力量'};el.innerHTML='<div class="pa-hero"><div class="pa-icon">'+type.icon+'</div><div class="pa-type">'+type.name+'</div><div class="pa-desc">'+type.desc+'</div></div><div class="infocard"><div style="font-size:.65rem;letter-spacing:.15em;color:var(--muted);margin-bottom:12px">內在能量指數（共'+dreams.length+'個夢）</div>'+gauge('焦慮/壓力',anx,eCol('焦慮'))+gauge('喜悅/溫暖',joy,eCol('喜悅'))+gauge('迷惘/沉靜',myst,eCol('迷茫'))+'</div>'+(topTh.length?'<div class="infocard">'+topTh.map(([th,n])=>'<div class="bar-row"><span class="bar-label">'+(thN[th]||th)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.round(n/dreams.length*100)+'%;background:'+(DT[th]?.color||'#9370db')+'"></div></div><span class="bar-n">'+n+'</span></div>').join('')+'</div>':'')+'<div class="infocard"><div style="font-size:.82rem;line-height:1.9;color:var(--muted)">'+(anx>50?'你的夢境透露出較高的壓力，試著每天留5分鐘給自己，只是呼吸。':'')+(joy>50?'你的夢境充滿正能量！':'')+(myst>50?'你的夢境偏向沉思，你可能正在人生的路口，需要時間。':'')+'</div></div>';}
+function renderPA(){const el=document.getElementById('paContent'),en=currentLang==='en';el.replaceChildren();const box=lobbyNode('div','infocard lobby-observation'),counts=new Map();dreams.forEach(d=>{const key=d.emotion||'';if(Object.hasOwn(EC,key))counts.set(key,(counts.get(key)||0)+1)});const known=[...counts.values()].reduce((a,b)=>a+b,0);box.append(lobbyNode('h3','',en?'Saved mood labels':'已收藏的自選情緒'),lobbyNode('p','',dreams.length+(en?' saved dreams':' 則收藏')),lobbyNode('p','',en?'Recognized labels: '+known+' · Unselected/unknown: '+(dreams.length-known):'已識別標記 '+known+' 則・未選／未知 '+(dreams.length-known)+' 則'),lobbyNode('p','',en?'These are observations of labels you chose. They are not a psychological assessment. Bars use recognized labels as their denominator.':'這些只反映你選擇的情緒標記，不是診斷、人格或能量測量。長條以已識別標記為分母。'));if(!dreams.length)box.append(lobbyNode('p','',en?'No saved dreams yet.':'尚無收藏；不需要勉強記得夢。'));const labels={焦慮:'Anxious',恐懼:'Afraid',平靜:'Calm',喜悅:'Joyful',悲傷:'Sad',迷茫:'Confused',溫暖:'Warm',興奮:'Excited'};for(const [key,n] of counts){const row=lobbyNode('div','bar-row');const track=lobbyNode('div','bar-track');const fill=lobbyNode('div','bar-fill');fill.style.width=(n/known*100)+'%';fill.style.background='#b89be7';track.append(fill);row.append(lobbyNode('span','bar-label',en?(labels[key]||key||'Unmarked'):(key||'未標記')),track,lobbyNode('span','bar-n',n));box.append(row)}el.append(box);}
 function gauge(label,val,color){return'<div class="gauge-wrap"><div class="gauge-label"><span>'+label+'</span><span>'+val+'%</span></div><div class="gauge-track"><div class="gauge-fill" style="width:'+val+'%;background:'+color+'"></div></div></div>';}
-function renderCol(){const el=document.getElementById('colContent');if(!dreams.length){el.innerHTML='<div class="empty"><span class="e-icon">🎴</span>記錄夢境就會自動生成收藏卡</div>';return;}el.innerHTML='<div class="col-grid">'+dreams.map(d=>'<div class="col-card" onclick="openCard(\''+d.id+'\')" style="background:linear-gradient(135deg,'+(d.color||'#9370db')+'44,'+eCol(d.emotion)+'22)"><div class="col-card-inner" style="border-top:3px solid '+(d.color||eCol(d.emotion))+'"><div><div class="col-card-title">'+d.title+'</div><div class="col-card-date">'+fmtDate(d.createdAt)+'</div></div><div><div class="col-card-poem">'+d.poem+'</div><span class="col-card-emo">'+d.emotion+'</span></div></div></div>').join('')+'</div>';}
-function openCard(id){const d=dreams.find(x=>x.id===id);if(!d)return;document.getElementById('cardModal').innerHTML='<div style="border-top:4px solid '+(d.color||eCol(d.emotion))+';margin:-22px -22px 16px;padding:16px 20px 12px;background:'+(d.color||'#9370db')+'22"><div style="font-size:1.2rem;font-weight:900;color:var(--text)">'+d.title+'</div></div><span class="cs-label">夢境故事</span><div style="font-size:.82rem;line-height:1.85;color:var(--text);white-space:pre-line;margin-bottom:14px">'+d.story+'</div><div class="poem-box" style="margin-bottom:14px">'+d.poem+'</div><div class="tags">'+d.tags.map(t=>'<span class="tag">#'+t+'</span>').join('')+'</div>';document.getElementById('cardOverlay').classList.add('on');}
+function renderCol(){const el=document.getElementById('colContent');el.replaceChildren();if(!dreams.length){el.append(lobbyNode('div','empty',currentLang==='en'?'Saved dreams appear here.':'記錄夢境後可閱讀收藏卡'));return;}const grid=lobbyNode('div','col-grid');dreams.forEach(d=>{const b=lobbyNode('button','col-card');b.type='button';b.onclick=()=>openCard(d.id);const inner=lobbyNode('span','col-card-inner');inner.append(lobbyNode('span','col-card-title',d.title),lobbyNode('span','col-card-date',fmtDate(d.createdAt)),lobbyNode('span','col-card-poem',d.poem),lobbyNode('span','col-card-emo',d.emotion));b.append(inner);grid.append(b)});el.append(grid);}
+function openCard(id){const d=dreams.find(x=>x.id===id);if(!d)return;const el=document.getElementById('cardModal');el.replaceChildren();el.append(lobbyNode('h2','',d.title),lobbyNode('span','cs-label',currentLang==='en'?'Creative dream story':'創作夢境故事'),lobbyNode('div','lobby-story',d.story),lobbyNode('div','poem-box',d.poem));const tags=lobbyNode('div','tags');d.tags.forEach(t=>tags.append(lobbyNode('span','tag','#'+t)));el.append(tags);document.getElementById('cardOverlay').classList.add('on');}
 window.openCard=openCard;
 function closeModal(){document.getElementById('cardOverlay').classList.remove('on');}
 window.closeModal=closeModal;
-function renderRank(){const el=document.getElementById('rankContent');if(dreams.length<2){el.innerHTML='<div class="empty"><span class="e-icon">🏆</span>再多記錄幾個夢<br>排行榜就會出現</div>';return;}const ranked=[...dreams].sort((a,b)=>b.weirdScore-a.weirdScore).slice(0,10);const medals=['🥇','🥈','🥉'];el.innerHTML=ranked.map((d,i)=>'<div class="rank-item" style="border-left-color:'+(d.color||eCol(d.emotion))+'" onclick="openDetail(\''+d.id+'\')"><div class="rank-num">'+(medals[i]||'#'+(i+1))+'</div><div class="rank-info"><div class="rank-title">'+d.title+'</div><div class="rank-sub">'+d.input+'</div></div><div style="font-size:.72rem;color:var(--muted);flex-shrink:0">'+d.weirdScore+'分</div></div>').join('');}
+function renderRank(){const el=document.getElementById('rankContent');el.replaceChildren();if(dreams.length<2){el.append(lobbyNode('div','empty',currentLang==='en'?'Save two dreams to compare playful story scores.':'收藏兩則夢後可比較創作趣味分數。'));return;}[...dreams].sort((a,b)=>Number(b.weirdScore)-Number(a.weirdScore)).slice(0,10).forEach((d,i)=>{const b=lobbyNode('button','rank-item lobby-safe-row');b.type='button';b.onclick=()=>openDetail(d.id);const info=lobbyNode('span','rank-info');info.append(lobbyNode('span','rank-title',d.title),lobbyNode('span','rank-sub',d.input));b.append(lobbyNode('span','rank-num','#'+(i+1)),info,lobbyNode('span','',String(d.weirdScore??'—')));el.append(b)});}
 const CATS=[{icon:'💰',moon:'💰',name:'金錢豐盛',list:['財富自然而然地流向我，豐盛是我的本來面目。','我擁有創造豐盛的能力，金錢輕鬆地進入我的生命。','我值得擁有富足的物質生活，我接受宇宙的豐盛。','我的財富意識每天都在擴展，財源滾滾而來。','金錢是我的夥伴，它支持我實現所有夢想。','我對金錢抱持正面的態度，它自然流向我。','我善用財富，讓它為我和家人創造更美好的生活。','豐盛是我的自然狀態，我不再抗拒它。','我吸引金錢輕鬆愉快地進入我的世界。','我的收入不斷增加，我的財富穩定成長。','錢來找我，而不是我去追錢。','我對豐盛充滿感恩，感恩帶來更多豐盛。','我的潛意識裡充滿了財富的藍圖。','每一天我都更接近財務自由的目標。','我是財富的磁鐵，吸引無限豐盛向我靠近。','我的事業蒸蒸日上，財富為我的人生加分。','我相信自己有能力創造我想要的財富。','財富的大門為我永遠敞開，我勇敢走進去。']},{icon:'🏆',moon:'🌟',name:'事業成功',list:['我的工作充滿意義，每天都在創造真實的價值。','我在事業中發揮最大的潛能，成就不斷累積。','每一天我都更接近我的職業巔峰。','我的才能被看見，我的努力得到應有的回報。','工作的機會不斷向我湧來，我從容地選擇。','我在職場上受人尊重，也真心尊重他人。','我的事業每天向上攀升，腳步堅定從容。','我解決問題的能力讓人刮目相看。','我熱愛我的工作，工作也以豐盛回報我。','我的創意和想法為事業帶來突破性的進展。','成功是我努力後自然降臨的結果。','我的專業能力每天都在精進。','我展現最好的自己，吸引最好的機會。','升遷和貴人自然地出現在我的人生道路上。','我與夥伴和諧合作，共同創造輝煌。','工作順利，萬事如意，一切都在最好的安排中。','我的努力為家人創造更幸福的生活。','我相信我的夢想正在一步步成為現實。']},{icon:'💕',moon:'🌸',name:'愛情關係',list:['我值得被深深地愛與珍惜，愛是我的天賦權利。','真愛正在向我靠近，緣分已經在路上。','我的心是開放的，準備好迎接最美好的愛。','我吸引與我靈魂共鳴的伴侶進入我的生命。','愛在我的生命中自然流動，滋養我的靈魂。','我給予愛，也懂得接受愛，愛是雙向的流動。','我的關係建立在尊重、信任與深厚的理解上。','宇宙正在為我準備完美的緣分，我靜心等待。','我相信美好的愛情正在等著我去遇見。','我散發出愛的能量，愛自然地被吸引回來。','我的另一半正在尋找我，我們終將相遇。','愛讓我的生命更完整，更有深度。','我在愛中成長，在愛中療癒過去的傷。','我值得一段幸福長久、充滿溫柔的關係。','我吸引健康、快樂、成熟的愛情關係。','真正屬於我的愛，不需要勉強，會自然降臨。','我的心充滿愛，這份愛先從愛自己開始。','緣分寫在星圖上，我信任宇宙的安排。']},{icon:'💪',moon:'🌿',name:'健康活力',list:['我的身體每天都在變得更強壯、更充滿活力。','我的細胞充滿生命力，自我修復的能力強大。','我擁有充沛的能量，每天精神飽滿地迎接生活。','我的免疫系統強大，守護我遠離疾病。','我愛護我的身體，給它最好的照顧與滋養。','健康是我最珍貴的財富，我每天都在守護它。','我的睡眠深沉安穩，每天醒來神清氣爽。','我的身體有著驚人的智慧，知道如何療癒自己。','我選擇對身體有益的食物、運動與生活方式。','我的心靈平靜，帶來身體內在的和諧與健康。','每一次呼吸都讓我更充滿生命力與感恩。','我感謝我的身體每天默默為我所做的一切。','我的五臟六腑運作順暢，生命力旺盛充沛。','健康的能量從我體內向外散發，照亮周圍的人。','我每天都在創造更健康、更有活力的自己。','我的身體是我靈魂的神聖居所，我善待它。','我值得擁有完美的健康、活力與身心平衡。','我的身心靈每天都在達到完美的平衡。']},{icon:'🍀',moon:'✨',name:'好運吸引',list:['我天生好運，幸運總是眷顧著我。','每天都有美好的事情發生在我的生命中。','我走到哪裡，好運就跟到哪裡，如影隨形。','幸運是我生命的底色，從未離開過我。','我總是在對的時間出現在對的地方。','好事情不斷地向我湧來，我感恩地接受。','我的直覺帶領我做出最幸運、最正確的選擇。','宇宙總是站在我這邊，為我準備最好的一切。','我的人生充滿了驚喜、奇蹟和美好的轉折。','每一個轉折點都是幸運新篇章的開始。','我感謝生命中每一個幸運的瞬間和相遇。','幸運女神對我特別眷顧，我值得這份福氣。','我相信最好的事情正在發生，我靜心等待。','奇蹟每天都在我的生命中以各種形式出現。','我是幸運的人，幸福是我與生俱來的天命。','好運從四面八方向我湧來，我張開雙臂迎接。','我的每一天都充滿意外的驚喜和感動。','幸運已經刻在我的基因裡，無法被改變。']},{icon:'🌙',moon:'🌙',name:'內心平靜',list:['我的內心深處有一片永恆的寧靜，任何風浪都無法撼動。','我選擇放下無法控制的事，只專注在當下這一刻。','平靜不是沒有風浪，而是在風浪中找到自己的中心。','我允許自己慢下來，感受生命本來的節奏。','我的呼吸是我回到平靜的橋樑，我隨時可以回家。','我不需要所有答案，有些事交給時間就好。','我接納自己的全部，包括那些還沒準備好的部分。','平靜是我送給自己最好的禮物。','我的心像深夜的湖面，靜謐而深邃。','我放下比較，回到自己，這裡才是真正的家。','我值得擁有寧靜的生活，不需要為此感到愧疚。','每一天我都更懂得和自己的內心和解。','我信任生命的流動，一切都在最好的安排中。','我不再與自己為敵，我是自己最好的朋友。','靜下來，我才能聽見內心真正的聲音。','我允許自己休息，這不是懦弱，是智慧。','內心的平靜從接受這一刻開始。','我與自己同在，這已經足夠了。']}];
 let curC=0,curI=0;
 function renderDeclTabs(){const tabs=document.getElementById('cat-tabs');if(tabs.children.length)return;tabs.innerHTML=CATS.map((c,i)=>'<div class="ctab'+(i===0?' on':'')+'" onclick="switchCat('+i+')">'+c.icon+' '+c.name+'</div>').join('');renderDeclList();showD();}
@@ -1233,7 +1230,7 @@ function renderExploreChips(){
 function renderExploreLanguage(){
  const L=exploreLang();
  Object.entries(L.map).forEach(([id,text])=>{exploreEl(id).textContent=text;});
- ['exploreEntryKicker','exploreEntryTitle','exploreEntryDesc'].forEach((id,i)=>exploreEl(id).textContent=L.entry[i]);
+ // Lobby entry is localized by its stable data-lobby-en key.
  exploreEl('exploreTitle').textContent=L.title;
  ['exploreStartStep1','exploreStartStep2','exploreStartStep3'].forEach((id,i)=>exploreEl(id).textContent=L.steps[i]);
  ['exploreStep1Name','exploreStep2Name','exploreStep3Name','exploreOneTitle','exploreTwoTitle','exploreThreeTitle'].forEach((id,i)=>exploreEl(id).textContent=L.steps[i%3]);
@@ -1408,33 +1405,9 @@ window.applyLang = function applyLang() {
   const apiInp = document.getElementById('apiKeyInp');
   if(apiInp) apiInp.placeholder = L.apiPlaceholder;
 
-  // Emo chips
-  const emoChips = document.querySelectorAll('.emo-chip span');
-  if(L.emos) L.emos.forEach((e,i) => { if(emoChips[i]) emoChips[i].textContent = e; });
-
-  // Feature cards
-  const fcNames = document.querySelectorAll('.fc-name');
-  const fcDescs = document.querySelectorAll('.fc-desc');
-  if(L.fc) L.fc.forEach((n,i) => { if(fcNames[i]) fcNames[i].textContent = n; });
-  if(L.fcDesc) L.fcDesc.forEach((d,i) => { if(fcDescs[i]) fcDescs[i].textContent = d; });
-
-  // Nav labels
-  const nls = document.querySelectorAll('.nl');
-  if(nls[0]) nls[0].textContent = L.navHome;
-  if(nls[1]) nls[1].textContent = L.navLib;
-  if(nls[2]) nls[2].textContent = L.navAff;
-  if(nls[3]) nls[3].textContent = L.navChat;
-
-  // Section titles
-  const stitles = document.querySelectorAll('.stitle');
-  if(stitles[0]) { stitles[0].childNodes[0].nodeValue = L.emoLabel + ' '; }
-  if(stitles[1]) { stitles[1].childNodes[0].nodeValue = L.featLabel + ' '; }
-  if(stitles[2]) {
-    stitles[2].childNodes[0].nodeValue = L.recentLabel + ' ';
-    const a = stitles[2].querySelector('a');
-    if(a) a.textContent = L.recentMore;
-  }
-
+  document.querySelectorAll('[data-lobby-en]').forEach(e=>{if(!e.dataset.lobbyZh)e.dataset.lobbyZh=e.textContent;e.textContent=isEN?e.dataset.lobbyEn:e.dataset.lobbyZh;});
+  const navLabels={'tb-home':L.navHome,'tb-lib':L.navLib,'tb-luna':isEN?'Luna':'找Luna','tb-aff':L.navAff,'tb-chat':L.navChat};
+  Object.entries(navLabels).forEach(([id,value])=>document.querySelector('#'+id+' .nl').textContent=value);
   // Recent empty
   const recentEmpty = document.getElementById('recent-empty');
   if(recentEmpty) recentEmpty.textContent = L.recentEmpty;
@@ -1459,8 +1432,8 @@ window.applyLang = function applyLang() {
   // PA
   const paH2 = document.querySelector('#v-pa .pg-hd h2');
   const paP = document.querySelector('#v-pa .pg-hd p');
-  if(paH2) paH2.textContent = L.paTitle;
-  if(paP) paP.textContent = L.paDesc;
+  if(paH2) paH2.textContent = isEN?'Mood observations':'情緒觀察';
+  if(paP) paP.textContent = isEN?'Your self-selected labels, not a personality test.':'自選標記的紀錄，不是人格測驗。';if(document.getElementById('v-pa').classList.contains('on'))renderPA();
 
   // Col
   const colH2 = document.querySelector('#v-col .pg-hd h2');
@@ -1471,8 +1444,8 @@ window.applyLang = function applyLang() {
   // Rank
   const rankH2 = document.querySelector('#v-rank .pg-hd h2');
   const rankP = document.querySelector('#v-rank .pg-hd p');
-  if(rankH2) rankH2.textContent = L.rankTitle;
-  if(rankP) rankP.textContent = L.rankDesc;
+  if(rankH2) rankH2.textContent = isEN?'Playful dream ranking':'趣味夢境排行';
+  if(rankP) rankP.textContent = isEN?'Creative story scores, not psychological measurements.':'創作趣味分數，非心理測量。';if(document.getElementById('v-rank').classList.contains('on'))renderRank();if(document.getElementById('v-col').classList.contains('on'))renderCol();
 
   // Chat
   const nickInp = document.getElementById('nickInput');
@@ -1482,7 +1455,7 @@ window.applyLang = function applyLang() {
   const chatInp = document.getElementById('chatInput');
   if(chatInp) chatInp.placeholder = L.chatInputPlaceholder;
   const chatHint = document.querySelector('.chat-hint');
-  if(chatHint) chatHint.textContent = L.chatHint;
+  if(chatHint) chatHint.textContent = isEN?'Public room: do not post private dreams or personal details.':'公開頻道｜請勿張貼私密夢文、身分或聯絡資訊。';const cp=document.querySelector('.chat-privacy');if(cp)cp.textContent=isEN?'Public room: others can read messages. Do not share private dreams or personal details.':'公開頻道：他人可閱讀訊息，請勿分享私密夢文、身分或聯絡資訊。';
 
   // Luna input placeholder
   const lunaInp = document.getElementById('luna-input');
@@ -1500,23 +1473,7 @@ let savedLang;try{savedLang=localStorage.getItem("dlLang");}catch{}if(savedLang)
 let lunaThinking = false;
 let lunaChatCount = 0;
 
-function updateLunaStats(){
-  const cnt = dreams.length;
-  const syncPct = Math.min(30 + cnt * 5, 99);
-  document.getElementById('sync-pct').textContent = syncPct + '%';
-  const circle = document.getElementById('sync-circle');
-  const circumference = 2 * Math.PI * 24;
-  circle.style.strokeDashoffset = circumference * (1 - syncPct/100);
-  document.getElementById('lib-level').textContent = 'Lv.' + (Math.floor(cnt/3)+1);
-  document.getElementById('today-chat').textContent = lunaChatCount + '/30';
-  if(cnt > 0){
-    const pct = Math.floor(Math.random()*30+60);
-    document.getElementById('luna-wave-pct').textContent = pct + '%';
-    const moods = ['😊 平穩偏暖','🌊 流動敏感','✨ 高度活躍','🌙 深沉平靜','🔮 神秘波動'];
-    document.getElementById('luna-mood').textContent = moods[Math.floor(Math.random()*moods.length)];
-  }
-}
-
+function updateLunaStats(){const cnt=dreams.length;document.getElementById('sync-pct').textContent=cnt;document.getElementById('sync-circle').style.strokeDashoffset=0;document.getElementById('lib-level').textContent='Lv.'+(Math.floor(cnt/3)+1);document.getElementById('today-chat').textContent=lunaChatCount+'/30';document.getElementById('luna-wave-pct').textContent=cnt;document.getElementById('luna-mood').textContent='◇ 本機收藏';}
 function talkToLuna(){
   const input = document.getElementById('luna-input');
   input.focus();
