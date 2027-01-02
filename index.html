@@ -830,16 +830,15 @@ function vaultSay(zh,en){vaultNotice=[zh,en];vaultEl('vaultStatus').textContent=
 function vaultRecord(d,strict=false){
  if(!d||typeof d!=='object'||Array.isArray(d))throw Error('record');
  if(strict&&Object.keys(d).some(k=>!VAULT_FIELDS.includes(k)))throw Error('field');
- const out={};const limits={id:128,input:100000,title:3000,analysis:100000,poem:100000,color:9,emotion:80,style:100,story:100000,createdAt:40};
+ const out={};const required=new Set(['id','input','title','createdAt']);const limits={id:128,input:100000,title:3000,analysis:100000,poem:100000,color:9,emotion:80,style:100,story:100000,createdAt:40};
  for(const [key,max] of Object.entries(limits)){
-   if(!Object.prototype.hasOwnProperty.call(d,key)||typeof d[key]!=='string'||d[key].length>max)throw Error('field');
+   if(!Object.prototype.hasOwnProperty.call(d,key)){if(required.has(key))throw Error('field');continue;}if(typeof d[key]!=='string'||d[key].length>max)throw Error('field');
    out[key]=d[key];
  }
- if(!/^[A-Za-z0-9_-]{1,128}$/.test(out.id)||!/^#[0-9a-f]{6}$/i.test(out.color)||!out.input.trim())throw Error('value');
+ if(!/^[A-Za-z0-9_-]{1,128}$/.test(out.id)||(out.color!==undefined&&!/^#[0-9a-f]{6}$/i.test(out.color))||!out.input.trim())throw Error('value');
  if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(out.createdAt)||!Number.isFinite(Date.parse(out.createdAt))||new Date(out.createdAt).toISOString()!==out.createdAt)throw Error('date');
  if(!Array.isArray(d.tags)||d.tags.length>128||d.tags.some(t=>typeof t!=='string'||t.length>3000))throw Error('tags');
- if(typeof d.weirdScore!=='number'||!Number.isFinite(d.weirdScore)||d.weirdScore<0||d.weirdScore>100)throw Error('score');
- out.tags=d.tags.slice();out.weirdScore=d.weirdScore;
+ out.tags=d.tags.slice();if(Object.prototype.hasOwnProperty.call(d,'weirdScore')){if(typeof d.weirdScore!=='number'||!Number.isFinite(d.weirdScore)||d.weirdScore<0||d.weirdScore>100)throw Error('score');out.weirdScore=d.weirdScore;}
  if(Object.prototype.hasOwnProperty.call(d,'isAI')){if(typeof d.isAI!=='boolean')throw Error('AI');out.isAI=d.isAI;}
  return out;
 }
@@ -867,7 +866,7 @@ vaultEl('vaultOpen').addEventListener('click',enterVault);vaultEl('vaultBack').a
 vaultEl('vaultExport').addEventListener('click',()=>{
  try{
  const current=readDreamArchive();if(!current.length)throw Error('empty');
- const entries=current.map(d=>vaultRecord(d));if(entries.length>VAULT_MAX_ENTRIES||new Set(entries.map(d=>d.id)).size!==entries.length)throw Error('invalid');
+ const entries=[],ids=new Set();let invalid=0;for(const d of current){try{const record=vaultRecord(d);if(ids.has(record.id))throw Error('duplicate');ids.add(record.id);entries.push(record);}catch{invalid++;}}if(invalid){vaultSay('有 '+invalid+' 則收藏格式不符。為避免不完整的備份，沒有建立下載；所有原收藏仍保留。','Found '+invalid+' unsupported entries. No partial backup was downloaded; your original archive is unchanged.');return;}if(entries.length>VAULT_MAX_ENTRIES)throw Error('large');
  const blob=new Blob([JSON.stringify({format:'dream-library-vault',version:1,entries},null,2)],{type:'application/json;charset=utf-8'});
  if(!blob.size||blob.size>VAULT_MAX_BYTES)throw Error('large');
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Luna-dream-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -878,7 +877,7 @@ vaultEl('vaultFile').addEventListener('change',async()=>{
  const file=vaultEl('vaultFile').files[0],seq=++vaultSequence;vaultFileEntries=null;vaultPlan=null;vaultBad=0;vaultNotice=null;vaultEl('vaultStatus').textContent='';renderVaultPreview();if(!file)return;
  if(!file.size||file.size>VAULT_MAX_BYTES){vaultEl('vaultFile').value='';vaultSay('檔案是空的或超過 5 MB，未匯入。','File is empty or larger than 5 MB. Nothing imported.');return;}
  try{
- const data=JSON.parse(await file.text());if(seq!==vaultSequence)return;const decoded=vaultDecode(data);vaultBad=decoded.bad;vaultFileEntries=decoded.bad?null:decoded.valid;if(!vaultBad)vaultPlan=vaultMakePlan(vaultFileEntries,readDreamArchive());
+ const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));if(seq!==vaultSequence)return;const decoded=vaultDecode(data);vaultBad=decoded.bad;vaultFileEntries=decoded.bad?null:decoded.valid;if(!vaultBad)vaultPlan=vaultMakePlan(vaultFileEntries,readDreamArchive());
  renderVaultPreview();if(vaultBad){vaultSay('不合格項目 '+vaultBad+' 則；已拒絕整份檔案，沒有寫入。','Rejected the whole file ('+vaultBad+' invalid entries); nothing written.');}else{vaultEl('vaultPreview').scrollIntoView({block:'center'});vaultEl(vaultPlan.added.length?'vaultConfirm':'vaultCancel').focus({preventScroll:true});}
  }catch{if(seq!==vaultSequence)return;vaultFileEntries=null;vaultPlan=null;vaultBad=0;renderVaultPreview();vaultEl('vaultFile').value='';vaultSay('無法預覽：不是支援的 Luna v1 備份、檔案不完整或本機收藏無法讀取。未寫入。','Cannot preview: unsupported Luna v1 backup, incomplete file, or unreadable storage. Nothing written.');}
 });
