@@ -415,6 +415,9 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 }
 .lobby-affirm-note{padding:12px 14px;border:1px solid #5f4d83;border-radius:12px;background:#21183a;color:#eadbff;font-size:.88rem;line-height:1.55;margin:0 0 14px}
 </style>
+<style>
+#v-vault{padding-bottom:calc(100px + env(safe-area-inset-bottom))}.vault-shell{max-width:780px;margin:auto;padding:14px 16px;color:#eee6fa}.vault-entry{display:grid;grid-template-columns:42px 1fr 14px;align-items:center;text-align:left;gap:11px;width:calc(100% - 32px);margin:0 16px 14px;padding:12px;border:1px solid #8f7453;border-radius:16px;background:linear-gradient(145deg,#332644,#211a34);color:#f2e9ff;min-height:64px;font:inherit}.vault-entry strong,.vault-entry small{display:block}.vault-entry strong{font-size:1rem;color:#f2d4a1}.vault-entry small{font-size:.79rem;margin-top:3px;color:#d5c4e7}.vault-icon{display:grid;place-items:center;border:1px solid #b19b77;background:#463651;color:#f7d8a0;width:42px;height:42px;border-radius:12px;font-size:1.6rem}.vault-chevron{color:#e5c696;font-size:1.4rem}.vault-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px;color:#d7c4ec;font-size:.75rem;flex-wrap:wrap}.vault-back,.vault-primary{padding:11px 14px;border:1px solid #8266ac;border-radius:13px;color:#f5e9ff;background:#29203e;min-height:44px;font:inherit;font-weight:600;cursor:pointer;text-align:center;white-space:normal;overflow-wrap:anywhere}.vault-primary{background:linear-gradient(140deg,#4b306a,#36244e);border-color:#b38dbe;width:100%;font-size:.96rem}.vault-primary:disabled{opacity:.48;cursor:not-allowed}.vault-shell button:focus-visible,.vault-shell input:focus-visible,.vault-entry:focus-visible{outline:3px solid #f6d798;outline-offset:2px}.vault-hero{border:1px solid #977951;border-radius:22px;overflow:hidden;background:linear-gradient(165deg,#322243,#1b1631);box-shadow:0 15px 30px #07021280}.vault-art{width:100%;max-height:180px;display:block}.vault-hero-copy{padding:1px 17px 12px}.vault-kicker{font-size:.67rem;letter-spacing:.16em;color:#d3b8e3}.vault-hero h1{font-size:1.42rem;color:#f1d3a0;margin:6px 0}.vault-hero p,.vault-step p,.vault-privacy p{font-size:.91rem;line-height:1.65;margin:7px 0;color:#e8ddf6}.vault-count{margin:0 14px 14px;padding:12px 14px;background:#100d2380;border:1px solid #66517d;border-radius:12px;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:center}.vault-count strong{font-size:1.8rem;color:#f4d5a3}.vault-count span{font-size:.91rem;color:#e2d4ec}.vault-count small{grid-column:1/-1;color:#d0bfdf;font-size:.78rem}.vault-privacy{margin:14px 0;padding:12px 14px;border:1px solid #9d8059;background:#362d39;border-radius:14px}.vault-privacy strong{color:#ffe4b5;font-size:.97rem}.vault-step{margin:14px 0;border:1px solid #695385;background:linear-gradient(145deg,#29203e,#21172f);border-radius:17px;padding:15px}.vault-num{color:#f1ce9a;font-size:.78rem;letter-spacing:.12em}.vault-step h2{font-size:1.12rem;color:#f0d4a4;margin:5px 0 8px}.vault-step .vault-primary{margin-top:10px}.vault-file-label{display:block;color:#f0dfb8;font-weight:600;font-size:.89rem;margin:12px 0 6px}.vault-shell input[type=file]{display:block;max-width:100%;width:100%;font:inherit;font-size:.83rem;min-height:44px;color:#e8d9f3;overflow:hidden}.vault-shell input::file-selector-button{background:#443157;border:1px solid #9274a6;color:#f1e6ff;padding:12px 8px;border-radius:10px;margin-right:6px;font:inherit}.vault-preview{margin-top:14px;border:1px solid #937747;background:#1c182d;padding:12px;border-radius:13px}.vault-preview h3{font-size:1rem;color:#efcf9b;margin:2px 0 10px}.vault-preview-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vault-preview-metrics div{display:flex;flex-direction:column;gap:4px;padding:8px;background:#342747;border-radius:9px}.vault-preview-metrics strong{font-size:1.4rem;color:#f5d7a4}.vault-preview-metrics span{font-size:.8rem}.vault-actions{display:flex;gap:8px;align-items:stretch}.vault-actions .vault-primary{flex:1;margin:0}.vault-status{padding:10px 12px;line-height:1.6;color:#ffe0a8;font-size:.89rem;border:1px solid #927c5c;border-radius:12px;background:#302535;overflow-wrap:anywhere}.vault-status:empty{display:none}.vault-bottom{width:100%;margin:4px 0 10px}.vault-source{color:#d3c2e2;font-size:.81rem;line-height:1.5}.vault-source summary{min-height:44px;cursor:pointer;display:flex;align-items:center}.vault-source a{color:#f0d3a2}@media(min-width:800px){.vault-shell{padding:24px}.vault-art{max-height:200px}}@media(max-width:270px){.vault-top{display:block}.vault-top span{display:block;margin:8px 0}.vault-preview-metrics{grid-template-columns:1fr}.vault-actions{flex-direction:column}}
+</style>
 </head>
 <body>
 <div id="stars"></div>
@@ -617,6 +620,7 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
     <div class="shelf-head-top"><svg class="shelf-head-art" viewBox="0 0 140 126" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shWindow" x2="0" y2="1"><stop stop-color="#634c92"/><stop offset="1" stop-color="#261c44"/></linearGradient></defs><g transform="translate(32 5)"><path d="M15 84V36A35 35 0 0 1 85 36V84" fill="url(#shWindow)" stroke="#d0b580" stroke-width="1.2"/><path d="M50 2V84M15 49H85" stroke="#ccab80" opacity=".6"/><circle cx="65" cy="28" r="12" fill="#e8c991"/><circle cx="60" cy="24" r="11" fill="#4a356d"/><g fill="#f4d8a3"><circle cx="29" cy="24" r="1.4"/><circle cx="35" cy="43" r="1"/><circle cx="73" cy="55" r="1.4"/><circle cx="25" cy="62" r="1"/></g><path d="M0 91H100" stroke="#dec18d" stroke-width="2"/><g stroke="#e7c58a" stroke-width=".8"><rect x="3" y="67" width="12" height="24" rx="2" fill="#8463ab"/><rect x="16" y="59" width="13" height="32" rx="2" fill="#594476"/><rect x="31" y="70" width="9" height="21" rx="2" fill="#a37b80"/><rect x="43" y="61" width="14" height="30" rx="2" fill="#72549c"/><rect x="60" y="73" width="12" height="18" rx="2" fill="#b38b71"/><path d="M77 62l12-3 9 31H85z" fill="#6a508b"/></g><path d="M16 66h13M43 70h14M3 74h12M60 79h12" stroke="#e7c58a" opacity=".65"/></g><g stroke="#e8ce9a" opacity=".8"><path d="M12 17v12m-6-6h12M131 34v10m-5-5h10"/><circle cx="21" cy="75" r="1.3" fill="#e8ce9a"/></g></svg><p class="shelf-kicker">LUNA · PRIVATE ARCHIVE</p><h2 class="shelf-title" id="shelfTitle">星夜藏書閣</h2><p class="shelf-sub" id="shelfSubtitle">循著字句與日期，找回你曾收藏的夢。</p></div>
     <div class="shelf-metrics"><div class="shelf-metric"><strong id="shelfTotal">0</strong><span id="shelfTotalLabel">全館收藏</span></div><div class="shelf-metric"><strong id="shelfMonth">0</strong><span id="shelfMonthLabel">本月收藏</span></div><div class="shelf-metric"><strong id="shelfDays">0</strong><span id="shelfDaysLabel">有紀錄日數</span></div></div>
   </div>
+  <button type="button" id="vaultOpen" class="vault-entry"><span class="vault-icon" aria-hidden="true">✧</span><span><strong data-lobby-en="Luna · Archive vault">Luna・星夜封存室</strong><small data-lobby-en="Save a private backup or restore saved dreams">備份收藏・找回舊夢</small></span><span class="vault-chevron" aria-hidden="true">›</span></button>
   <div id="shelfFirstSlot"></div>
   <section class="shelf-tools" aria-labelledby="shelfSearchLabel">
     <label for="shelfSearch" id="shelfSearchLabel">查找收藏</label>
@@ -641,6 +645,21 @@ textarea::placeholder{color:rgba(180,160,255,0.25);font-style:italic}
 
 </div>
 <div id="v-det" class="view"><button class="back-btn" id="detBack" onclick="returnToDreamArchive()">← 返回圖書館</button><div id="detContent"></div></div>
+<div id="v-vault" class="view"><main class="vault-shell">
+ <div class="vault-top"><button type="button" id="vaultBack" class="vault-back" data-lobby-en="← Back to archive">← 返回藏書閣</button><span data-lobby-en="LOCAL · NO UPLOAD">本機操作 · 不上傳</span></div>
+ <section class="vault-hero"><svg viewBox="0 0 320 154" aria-hidden="true" class="vault-art" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="vaultGlow"><stop stop-color="#b398e2" stop-opacity=".35"/><stop offset="1" stop-color="#312341" stop-opacity="0"/></radialGradient><linearGradient id="vaultBook" x2="0" y2="1"><stop stop-color="#aa8bc8"/><stop offset="1" stop-color="#4a365f"/></linearGradient></defs><rect width="320" height="154" fill="#1b1430"/><ellipse cx="160" cy="78" rx="140" ry="75" fill="url(#vaultGlow)"/><g fill="none" stroke="#d5b982" opacity=".7"><circle cx="160" cy="75" r="64"/><circle cx="160" cy="75" r="56" stroke-dasharray="2 6"/><path d="M40 34v14m-7-7h14M272 58v15m-7-7h14M78 111v10m-5-5h10M244 21v10m-5-5h10"/></g><g stroke="#d6bd8c" stroke-width="1.5"><path d="M99 51L160 39L222 51V119L160 130L99 119Z" fill="#3b2a57"/><path d="M108 46Q135 36 160 48Q185 36 212 46V112Q185 102 160 114Q135 102 108 112Z" fill="url(#vaultBook)"/><path d="M160 48v66M118 63l31-6m-31 15l31-6m-31 15l31-6m22-18l30 6m-30 3l30 6m-30 3l30 6" fill="none" stroke="#e7d4ac" opacity=".8"/><circle cx="160" cy="87" r="17" fill="#312545"/><path d="M153 86l5 5 9-10" fill="none" stroke="#f1d69e" stroke-width="3"/></g><g fill="#e9d5aa"><circle cx="54" cy="85" r="1.4"/><circle cx="89" cy="27" r="1.3"/><circle cx="259" cy="104" r="1.3"/><circle cx="290" cy="30" r="1.4"/></g></svg>
+ <div class="vault-hero-copy"><span class="vault-kicker">LUNA · NIGHT ARCHIVE VAULT</span><h1 data-lobby-en="Luna · Archive vault">Luna・星夜封存室</h1><p data-lobby-en="Keep a copy of your dreams, so they can travel with you.">讓珍藏的夢，有一份能帶走的備份。</p></div>
+ <div class="vault-count"><strong id="vaultCount">—</strong><span data-lobby-en="saved dreams on this device">這台裝置的收藏</span><small id="vaultDate"></small></div>
+ </section>
+ <aside class="vault-privacy"><strong data-lobby-en="Private file, not encrypted">私人檔案・沒有加密</strong><p data-lobby-en="Your backup contains original dream text, dates, and creative readings. Keep it in a private location. Anyone with the file can read it. Browser data may be cleared; this is not cloud storage.">備份包含原始夢文、日期及創作解讀。請存放在私人位置，拿到檔案的人就能閱讀。瀏覽器資料可能被清除，這不是雲端儲存。</p></aside>
+ <section class="vault-step"><div class="vault-num">01</div><h2 data-lobby-en="Save a backup">保存備份檔</h2><p data-lobby-en="Download only your saved dreams as a Luna JSON file, for later restore. No settings, API key, or chat data.">只下載收藏夢境的 Luna JSON 檔案，可日後還原。不包含設定、API 金鑰或聊天資料。</p><button type="button" id="vaultExport" class="vault-primary" data-lobby-en="Download dream backup (.json)">下載夢境備份（.json）</button></section>
+ <section class="vault-step"><div class="vault-num">02</div><h2 data-lobby-en="Restore saved dreams">找回收藏</h2><p data-lobby-en="Choose a Luna backup file, preview the changes, then confirm. Existing dreams are never overwritten. Maximum 5 MB / 5,000 entries.">選擇 Luna 備份檔，先預覽再確認。現有收藏不會被覆寫。上限 5 MB／5,000 則。</p><label class="vault-file-label" for="vaultFile" data-lobby-en="Choose a Luna JSON file">選擇 Luna JSON 備份檔</label><input id="vaultFile" type="file" accept=".json,application/json">
+ <div id="vaultPreview" hidden class="vault-preview"><h3 data-lobby-en="Preview · nothing written yet">預覽・尚未寫入</h3><div class="vault-preview-metrics"><div><strong id="vaultNew">0</strong><span data-lobby-en="New entries">可新增</span></div><div><strong id="vaultSame">0</strong><span data-lobby-en="Already saved">相同略過</span></div><div><strong id="vaultConflict">0</strong><span data-lobby-en="Conflicts kept">衝突保留原件</span></div><div><strong id="vaultInvalid">0</strong><span data-lobby-en="Invalid entries">不合格</span></div></div><p id="vaultPreviewHint"></p><div class="vault-actions"><button type="button" id="vaultConfirm" class="vault-primary" data-lobby-en="Confirm add new entries">確認新增</button><button type="button" id="vaultCancel" class="vault-back" data-lobby-en="Cancel">取消</button></div></div>
+ </section>
+ <p id="vaultStatus" class="vault-status" role="status" aria-live="polite" tabindex="-1"></p>
+ <button type="button" class="vault-back vault-bottom" id="vaultReturn" data-lobby-en="Return to dreams">回到藏書閣</button>
+ <details class="vault-source"><summary data-lobby-en="Why keep a backup?">為什麼要備份？</summary><p data-lobby-en="Browser storage has limits and can be removed. Keep a separate copy if your dreams matter to you.">瀏覽器儲存容量有限，也可能被清除。重要的夢請保留獨立備份。</p><a href="https://webkit.org/blog/14403/updates-to-storage-policy/" target="_blank" rel="noopener noreferrer">WebKit · Storage Policy ↗</a></details>
+ </main></div>
 <div id="v-pa" class="view"><div class="pg-hd"><h2>情緒觀察</h2><p>自選標記的紀錄，不是人格測驗。</p></div><div id="paContent"></div></div>
 <div id="v-col" class="view"><div class="pg-hd"><h2>🎴 收藏卡片</h2><p>點選卡片查看完整內容</p></div><div id="colContent"></div></div>
 <div id="v-rank" class="view"><div class="pg-hd"><h2>趣味夢境排行</h2><p>創作趣味分數，非心理測量。</p></div><div id="rankContent"></div></div>
@@ -772,9 +791,9 @@ function openEmo(){document.getElementById('emo-ov').classList.add('show');}
 function closeEmo(){document.getElementById('emo-ov').classList.remove('show');}
 window.setEmo=setEmo;window.openEmo=openEmo;window.closeEmo=closeEmo;
 (function(){const d=new Date();const day=['日','一','二','三','四','五','六'][d.getDay()];const el=document.getElementById('rec-date');if(el)el.textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+day;})();
-const AV=['home','explore','rec','res','lib','det','pa','col','rank','aff','chat','ambient'];
+const AV=['home','explore','rec','res','lib','vault','det','pa','col','rank','aff','chat','ambient'];
 const TM={home:'tb-home',lib:'tb-lib',aff:'tb-aff',chat:'tb-chat'};
-function goTab(v){if(v!=='explore'&&document.getElementById('v-explore')?.classList.contains('on'))resetExploreRoom();if(v==='lib'&&document.getElementById('v-res')?.classList.contains('on'))resetShelfFilters();if(v==='lib')archiveReadOk=load();else if(['home','pa','col','rank'].includes(v))load();AV.forEach(id=>document.getElementById('v-'+id)?.classList.remove('on'));document.getElementById('v-'+v)?.classList.add('on');Object.entries(TM).forEach(([k,id])=>document.getElementById(id)?.classList.toggle('on',k===v));if(v==='home')renderRecent();if(v==='lib')renderLib(null);if(v==='pa')renderPA();if(v==='col')renderCol();if(v==='rank')renderRank();if(v==='aff')renderDeclTabs();if(v==='chat')initChat();if(v==='ambient'){}window.scrollTo(0,0);}
+function goTab(v){if(v!=='vault'&&document.getElementById('v-vault')?.classList.contains('on'))resetVault();if(v!=='explore'&&document.getElementById('v-explore')?.classList.contains('on'))resetExploreRoom();if(v==='lib'&&document.getElementById('v-res')?.classList.contains('on'))resetShelfFilters();if(v==='lib')archiveReadOk=load();else if(['home','pa','col','rank'].includes(v))load();AV.forEach(id=>document.getElementById('v-'+id)?.classList.remove('on'));document.getElementById('v-'+v)?.classList.add('on');Object.entries(TM).forEach(([k,id])=>document.getElementById(id)?.classList.toggle('on',k===v));if(v==='home')renderRecent();if(v==='lib')renderLib(null);if(v==='vault')renderVaultCount();if(v==='pa')renderPA();if(v==='col')renderCol();if(v==='rank')renderRank();if(v==='aff')renderDeclTabs();if(v==='chat')initChat();if(v==='ambient'){}window.scrollTo(0,0);}
 window.goTab=goTab;
 function findLuna(){goTab('home');setTimeout(function(){var i=document.getElementById('luna-input');if(i){i.focus();i.scrollIntoView({behavior:'smooth',block:'center'});}},200);}window.findLuna=findLuna;
 
@@ -801,6 +820,89 @@ async function mutateDreamArchive(change){
     commit();
   }
 }
+
+const VAULT_MAX_BYTES=5*1024*1024,VAULT_MAX_ENTRIES=5000;
+const VAULT_FIELDS=['id','input','title','analysis','poem','tags','color','emotion','style','story','createdAt','weirdScore','isAI'];
+let vaultFileEntries=null,vaultPlan=null,vaultBad=0,vaultSequence=0,vaultBusy=false,vaultNotice=null;
+function vaultEl(id){return document.getElementById(id);}
+function vaultT(zh,en){return currentLang==='en'?en:zh;}
+function vaultSay(zh,en){vaultNotice=[zh,en];vaultEl('vaultStatus').textContent=vaultT(zh,en);vaultEl('vaultStatus').focus({preventScroll:true});vaultEl('vaultStatus').scrollIntoView({block:'center'});}
+function vaultRecord(d,strict=false){
+ if(!d||typeof d!=='object'||Array.isArray(d))throw Error('record');
+ if(strict&&Object.keys(d).some(k=>!VAULT_FIELDS.includes(k)))throw Error('field');
+ const out={};const limits={id:128,input:100000,title:3000,analysis:100000,poem:100000,color:9,emotion:80,style:100,story:100000,createdAt:40};
+ for(const [key,max] of Object.entries(limits)){
+   if(!Object.prototype.hasOwnProperty.call(d,key)||typeof d[key]!=='string'||d[key].length>max)throw Error('field');
+   out[key]=d[key];
+ }
+ if(!/^[A-Za-z0-9_-]{1,128}$/.test(out.id)||!/^#[0-9a-f]{6}$/i.test(out.color)||!out.input.trim())throw Error('value');
+ if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(out.createdAt)||!Number.isFinite(Date.parse(out.createdAt))||new Date(out.createdAt).toISOString()!==out.createdAt)throw Error('date');
+ if(!Array.isArray(d.tags)||d.tags.length>128||d.tags.some(t=>typeof t!=='string'||t.length>3000))throw Error('tags');
+ if(typeof d.weirdScore!=='number'||!Number.isFinite(d.weirdScore)||d.weirdScore<0||d.weirdScore>100)throw Error('score');
+ out.tags=d.tags.slice();out.weirdScore=d.weirdScore;
+ if(Object.prototype.hasOwnProperty.call(d,'isAI')){if(typeof d.isAI!=='boolean')throw Error('AI');out.isAI=d.isAI;}
+ return out;
+}
+function vaultDecode(root){
+ if(!root||typeof root!=='object'||Array.isArray(root)||root.format!=='dream-library-vault'||root.version!==1||Object.keys(root).some(k=>!['format','version','entries'].includes(k))||!Array.isArray(root.entries))throw Error('format');
+ if(root.entries.length>VAULT_MAX_ENTRIES)throw Error('size');
+ const valid=[],ids=new Set();let bad=0;for(const raw of root.entries){try{const d=vaultRecord(raw,true);if(ids.has(d.id))throw Error('duplicate');ids.add(d.id);valid.push(d);}catch{bad++;}}return {valid,bad};
+}
+function vaultMakePlan(entries,current){
+ const byId=new Map(current.map(d=>[d.id,d])),added=[];let same=0,conflict=0;
+ for(const d of entries){if(!byId.has(d.id)){added.push(d);continue;}try{if(JSON.stringify(vaultRecord(byId.get(d.id)))===JSON.stringify(d)){same++;continue;}}catch{}conflict++;}
+ return {added,same,conflict,snapshot:JSON.stringify(current)};
+}
+function renderVaultCount(){try{const list=readDreamArchive();vaultEl('vaultCount').textContent=list.length;const dates=list.map(d=>Date.parse(d.createdAt)).filter(Number.isFinite);vaultEl('vaultDate').textContent=dates.length?vaultT('最近收藏：','Most recent: ')+fmtDate(new Date(Math.max(...dates)).toISOString()):vaultT('尚無收藏，也可以先找回備份。','No saved dreams yet. You can restore a backup.');vaultEl('vaultExport').disabled=!list.length||vaultBusy;}catch{vaultEl('vaultCount').textContent='—';vaultEl('vaultDate').textContent=vaultT('無法讀取本機收藏；不會視為空庫。','Could not read storage; it is not treated as empty.');vaultEl('vaultExport').disabled=true;}if(vaultNotice)vaultEl('vaultStatus').textContent=vaultT(...vaultNotice);}
+function renderVaultPreview(){
+ const show=!!vaultPlan||vaultBad>0;vaultEl('vaultPreview').hidden=!show;if(!show)return;
+ const p=vaultPlan;vaultEl('vaultNew').textContent=p?p.added.length:'—';vaultEl('vaultSame').textContent=p?p.same:'—';vaultEl('vaultConflict').textContent=p?p.conflict:'—';vaultEl('vaultInvalid').textContent=vaultBad;
+ vaultEl('vaultConfirm').disabled=vaultBusy||!p||!p.added.length||!!vaultBad;
+ vaultEl('vaultPreviewHint').textContent=vaultBad?vaultT('檔案有不合格或重複識別的項目，整份不匯入。原收藏不變。','Invalid or duplicate IDs found. Nothing from this file will be imported.'):p.added.length?vaultT('只新增新夢，相同與衝突均略過，原收藏保留。','Only new entries will be added. Existing entries are kept.'):vaultT('沒有新夢可新增，原收藏不變。','There are no new entries to add. Existing dreams remain unchanged.');
+}
+function resetVault(){vaultSequence++;vaultFileEntries=null;vaultPlan=null;vaultBad=0;vaultBusy=false;vaultNotice=null;vaultEl('vaultFile').value='';vaultEl('vaultStatus').textContent='';vaultEl('vaultFile').disabled=false;renderVaultPreview();}
+function enterVault(){resetVault();goTab('vault');vaultEl('vaultBack').focus();}
+function leaveVault(){goTab('lib');vaultEl('vaultOpen').focus({preventScroll:true});vaultEl('vaultOpen').scrollIntoView({block:'center'});}
+vaultEl('vaultOpen').addEventListener('click',enterVault);vaultEl('vaultBack').addEventListener('click',leaveVault);vaultEl('vaultReturn').addEventListener('click',leaveVault);
+vaultEl('vaultExport').addEventListener('click',()=>{
+ try{
+ const current=readDreamArchive();if(!current.length)throw Error('empty');
+ const entries=current.map(d=>vaultRecord(d));if(entries.length>VAULT_MAX_ENTRIES||new Set(entries.map(d=>d.id)).size!==entries.length)throw Error('invalid');
+ const blob=new Blob([JSON.stringify({format:'dream-library-vault',version:1,entries},null,2)],{type:'application/json;charset=utf-8'});
+ if(!blob.size||blob.size>VAULT_MAX_BYTES)throw Error('large');
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Luna-dream-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ vaultSay('已準備 '+entries.length+' 則收藏的備份下載。請在瀏覽器下載或 iPhone「檔案」確認檔案已保存；不要轉傳私人備份。','Backup download started for '+entries.length+' dreams. Check your browser downloads or iPhone Files to confirm it was saved. Do not forward the private file.');
+ }catch{vaultSay('無法建立完整備份：本機資料可能無法讀取、格式不合或超出上限。未修改任何收藏。','Could not prepare a complete backup: storage, entry format, or size limit. No dreams were changed.');}renderVaultCount();
+});
+vaultEl('vaultFile').addEventListener('change',async()=>{
+ const file=vaultEl('vaultFile').files[0],seq=++vaultSequence;vaultFileEntries=null;vaultPlan=null;vaultBad=0;vaultNotice=null;vaultEl('vaultStatus').textContent='';renderVaultPreview();if(!file)return;
+ if(!file.size||file.size>VAULT_MAX_BYTES){vaultEl('vaultFile').value='';vaultSay('檔案是空的或超過 5 MB，未匯入。','File is empty or larger than 5 MB. Nothing imported.');return;}
+ try{
+ const data=JSON.parse(await file.text());if(seq!==vaultSequence)return;const decoded=vaultDecode(data);vaultBad=decoded.bad;vaultFileEntries=decoded.bad?null:decoded.valid;if(!vaultBad)vaultPlan=vaultMakePlan(vaultFileEntries,readDreamArchive());
+ renderVaultPreview();if(vaultBad){vaultSay('不合格項目 '+vaultBad+' 則；已拒絕整份檔案，沒有寫入。','Rejected the whole file ('+vaultBad+' invalid entries); nothing written.');}else{vaultEl('vaultPreview').scrollIntoView({block:'center'});vaultEl(vaultPlan.added.length?'vaultConfirm':'vaultCancel').focus({preventScroll:true});}
+ }catch{if(seq!==vaultSequence)return;vaultFileEntries=null;vaultPlan=null;vaultBad=0;renderVaultPreview();vaultEl('vaultFile').value='';vaultSay('無法預覽：不是支援的 Luna v1 備份、檔案不完整或本機收藏無法讀取。未寫入。','Cannot preview: unsupported Luna v1 backup, incomplete file, or unreadable storage. Nothing written.');}
+});
+vaultEl('vaultCancel').addEventListener('click',()=>{resetVault();renderVaultCount();vaultSay('已取消；沒有新增或變更收藏。','Canceled; no entries were added or changed.');vaultEl('vaultFile').focus();});
+vaultEl('vaultConfirm').addEventListener('click',async()=>{
+ if(vaultBusy||!vaultFileEntries||!vaultPlan||!vaultPlan.added.length||vaultBad)return;
+ const seq=vaultSequence,entries=vaultFileEntries,expected=vaultPlan.snapshot;let latestPlan,added=0;vaultBusy=true;vaultEl('vaultFile').disabled=true;renderVaultCount();renderVaultPreview();
+ try{
+ await mutateDreamArchive(current=>{
+ if(seq!==vaultSequence)throw Error('aborted');
+ latestPlan=vaultMakePlan(entries,current);if(latestPlan.snapshot!==expected)throw Error('stale');
+ added=latestPlan.added.length;
+ // Preserve all existing entries. New entries sorted into the archive by saved time.
+ return [...current,...latestPlan.added].sort((a,b)=>(Date.parse(b.createdAt)||0)-(Date.parse(a.createdAt)||0));
+ });
+ if(seq!==vaultSequence)return;
+ resetVault();renderVaultCount();vaultSay('已新增 '+added+' 則收藏。相同及衝突項目未覆寫；可回到藏書閣閱讀。','Added '+added+' dreams. Existing and conflicting entries were not overwritten; return to the archive to read them.');
+ }catch(e){
+ if(seq!==vaultSequence)return;
+ vaultBusy=false;vaultEl('vaultFile').disabled=false;if(e.message==='stale'&&latestPlan){vaultPlan=latestPlan;renderVaultPreview();vaultSay('收藏已在另一個頁面變動，已重新計算預覽。請再次確認；本次尚未寫入。','The archive changed in another page. Preview recalculated; confirm again. Nothing written this time.');}
+ else vaultSay('新增未完成，本機收藏未被覆寫。請檢查裝置空間後重試；預覽保留。','Restore not completed. Existing entries were not overwritten. Check storage and retry; preview retained.');
+ renderVaultCount();renderVaultPreview();
+ }
+});
 function addDream(d){return mutateDreamArchive(list=>list.some(item=>item.id===d.id)?list:[d,...list]);}
 function newDreamId(){return typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);}
 async function archiveDream(d,btn){
@@ -1441,7 +1543,7 @@ window.applyLang = function applyLang() {
   const libP = document.querySelector('#v-lib .pg-hd p');
   if(libH2) libH2.textContent = L.libTitle;
   if(libP) libP.textContent = L.libDesc;
-  if(document.getElementById('v-lib').classList.contains('on'))renderLib(null);
+  if(document.getElementById('v-lib').classList.contains('on'))renderLib(null);if(document.getElementById('v-vault').classList.contains('on')){renderVaultCount();renderVaultPreview();}
 
   // PA
   const paH2 = document.querySelector('#v-pa .pg-hd h2');
